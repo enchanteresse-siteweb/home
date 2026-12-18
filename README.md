@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/enchanteresse-siteweb/about/main/enchanteresse-profile-hd.png" alt="L'Enchanteresse – Professional Psychic & Clairvoyant Tarot Reader (France)" width="100%" height="100%">
+</p>
+
 # Website | L'Enchanteresse
 
 Public website on Github Pages - L'Enchanteresse | Professional Psychic &amp; Clairvoyant Tarot Reader | France
