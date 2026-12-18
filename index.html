@@ -1,11 +1,1178 @@
 <!DOCTYPE html>
-<html lang="fr">
+<!--
+  ============================================================================
+  L'ENCHANTERESSE — PAGE D'ACCUEIL (VERSION FRANÇAISE)
+  ----------------------------------------------------------------------------
+  Un seul fichier : HTML + CSS + JavaScript, sans framework ni dépendance
+  (hormis les polices Google Fonts). Idéal pour GitHub Pages.
+
+  PLAN DU FICHIER
+   1. <head>  : référencement (SEO), réseaux sociaux, données structurées
+   2. CSS     : variables (couleurs clair/sombre), mise en page, composants
+   3. <body>  : lien d'évitement, en-tête + menu burger, sections, pied de page
+   4. Widgets : bouton WhatsApp, panneau d'accessibilité, bandeau cookies
+   5. JS      : thème, menu, accessibilité, cookies, apparitions, PARALLAXE
+
+  POINTS À PERSONNALISER (cherche le mot "TODO" dans le fichier) :
+   - numéro WhatsApp, lien du Live TikTok, liens des réseaux sociaux
+   - images PNG transparentes (calques) et images de fond (cover)
+   - liens vers les versions anglaise (/en/) et serbe (/sr/)
+  ============================================================================
+-->
+<html lang="fr" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<title>L'Enchanteresse | Voyante et Tarologue Professionnelle | France</title>
+  <meta charset="utf-8">
+  <!-- "viewport" : indispensable pour le responsive sur mobile.
+       On NE bloque PAS le zoom (maximum-scale) : obligatoire en accessibilité. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- TITRE ET DESCRIPTION : ce que Google affiche dans ses résultats -->
+  <title>L'Enchanteresse – Voyante, clairvoyante et tarologue professionnelle en France</title>
+  <meta name="description" content="L'Enchanteresse, voyante et tarologue professionnelle en France : voyance en ligne et à distance sur l'amour, le travail, le business, la santé et la vie personnelle. Tirages de cartes et tirages croisés personnalisés.">
+  <meta name="author" content="L'Enchanteresse">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://enchanteresse-siteweb.github.io/home/">
+
+  <!-- Couleur de la barre du navigateur sur mobile (clair / sombre) -->
+  <meta name="theme-color" content="#fbf8f3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12061f" media="(prefers-color-scheme: dark)">
+
+  <!-- VERSIONS LINGUISTIQUES (hreflang) : dit à Google que ces pages sont
+       les traductions les unes des autres.
+       TODO : les pages /en/ et /sr/ devront exister pour que ce soit valide. -->
+  <link rel="alternate" hreflang="fr" href="https://enchanteresse-siteweb.github.io/home/">
+  <link rel="alternate" hreflang="en" href="https://enchanteresse-siteweb.github.io/home/en/">
+  <link rel="alternate" hreflang="sr" href="https://enchanteresse-siteweb.github.io/home/sr/">
+  <link rel="alternate" hreflang="x-default" href="https://enchanteresse-siteweb.github.io/home/">
+
+  <!-- OPEN GRAPH / TWITTER : aperçu lors d'un partage (WhatsApp, Facebook…)
+       TODO : place une image 1200x630 dans assets/img/ -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:locale:alternate" content="sr_RS">
+  <meta property="og:site_name" content="L'Enchanteresse">
+  <meta property="og:title" content="L'Enchanteresse – Voyante et tarologue professionnelle">
+  <meta property="og:description" content="Voyance en ligne et à distance : amour, travail, business, santé, vie personnelle.">
+  <meta property="og:url" content="https://enchanteresse-siteweb.github.io/home/">
+  <meta property="og:image" content="https://enchanteresse-siteweb.github.io/home/assets/img/partage-1200x630.jpg">
+  <meta property="og:image:alt" content="L'Enchanteresse entourée de cartes de tarot, d'une boule de cristal et d'un chat noir">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- DONNÉES STRUCTURÉES (JSON-LD) : aident Google à comprendre l'activité.
+       TODO : complète "sameAs" avec tes vrais réseaux sociaux. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "L'Enchanteresse",
+    "description": "Voyante, clairvoyante et tarologue professionnelle en France. Consultations de voyance en ligne et à distance.",
+    "url": "https://enchanteresse-siteweb.github.io/home/",
+    "email": "enchanteresse-contact@proton.me",
+    "areaServed": "FR",
+    "availableLanguage": ["fr", "en", "sr"],
+    "knowsAbout": ["Tarot", "Voyance", "Clairvoyance", "Tirages croisés"],
+    "sameAs": []
+  }
+  </script>
+
+  <!-- THÈME : exécuté AVANT l'affichage pour éviter un "flash" clair/sombre.
+       Par défaut = clair ("blanc"). On ne suit pas le réglage du système. -->
+  <script>
+    try {
+      document.documentElement.dataset.theme =
+        localStorage.getItem('ench-theme') === 'dark' ? 'dark' : 'light';
+    } catch (e) { /* stockage bloqué : on reste en mode clair */ }
+  </script>
+
+  <!-- POLICES (Google Fonts) :
+       - Pinyon Script       : titres h1/h2, calligraphie manuscrite italique
+       - Cormorant Garamond  : titres h3–h6, italique élégant mais lisible
+       - Source Sans 3       : texte courant, très lisible
+       - Atkinson Hyperlegible : police "confort de lecture" (malvoyance)
+       Astuce RGPD : à terme, héberge ces polices toi-même (dossier assets/fonts). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Pinyon+Script&family=Source+Sans+3:wght@400;600;700&display=swap">
+
+  <style>
+    /* ======================================================================
+       1. VARIABLES : toute la charte graphique est ici.
+       Changer une couleur ici la change partout sur le site.
+       Tous les couples texte/fond respectent le contraste WCAG AAA (7:1).
+       ====================================================================== */
+    :root {
+      /* Couleurs de la charte (tirées de tes visuels) */
+      --violet-nuit:   #12061f;  /* fond des scènes nocturnes */
+      --violet-profond:#2a1146;
+      --violet-roi:    #4b1d7a;  /* violet principal */
+      --ametyste:      #b98cf0;  /* violet clair des cristaux */
+      --or:            #d4a24c;  /* or des cadres et bijoux (décoratif) */
+      --or-clair:      #f3d58a;
+      --bordeaux:      #7a0f2e;  /* rouge à lèvres / chevelure */
+
+      /* Tailles et rythme */
+      --scale: 1;                    /* modifiée par le bouton A+ / A- */
+      --base-size: 100%;             /* agrandie sur très grands écrans */
+      --rayon: 1.25rem;
+      --ombre: 0 .6rem 2rem rgba(42, 17, 70, .18);
+      --police-titre-1: "Pinyon Script", "Brush Script MT", cursive;
+      --police-titre-2: "Cormorant Garamond", Georgia, serif;
+      --police-texte: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+      /* THÈME CLAIR (défaut) */
+      --fond:        #fbf8f3;
+      --fond-2:      #f1e9fa;        /* lavande très pâle */
+      --carte:       #ffffff;
+      --texte:       #24112f;        /* contraste ≈ 16:1 */
+      --texte-doux:  #54406a;        /* contraste ≈ 8:1 */
+      --accent:      #4b1d7a;        /* liens et titres */
+      --accent-2:    #7a0f2e;
+      --bordure:     #cdb8e6;
+      --bouton-fond: #4b1d7a;
+      --bouton-texte:#ffffff;
+      --focus:       #0b57d0;        /* anneau de focus clavier, bien visible */
+      --voile:       rgba(251, 248, 243, .86);
+    }
+
+    /* THÈME SOMBRE : activé par <html data-theme="dark"> */
+    :root[data-theme="dark"] {
+      --fond:        #12061f;
+      --fond-2:      #1c0b30;
+      --carte:       #231038;
+      --texte:       #f6effc;
+      --texte-doux:  #d3c4e4;
+      --accent:      #f3d58a;        /* l'or devient la couleur d'accent */
+      --accent-2:    #ffb3c8;
+      --bordure:     #5a3a86;
+      --bouton-fond: #f3d58a;
+      --bouton-texte:#12061f;
+      --focus:       #ffd166;
+      --voile:       rgba(18, 6, 31, .86);
+      color-scheme: dark;
+    }
+
+    /* Option accessibilité : CONTRASTE ÉLEVÉ (noir/blanc/jaune) */
+    :root[data-contrast="high"] {
+      --fond: #ffffff; --fond-2: #ffffff; --carte: #ffffff;
+      --texte: #000000; --texte-doux: #000000; --accent: #2b0a52;
+      --accent-2: #5a0000; --bordure: #000000;
+      --bouton-fond: #000000; --bouton-texte: #ffffff; --focus: #0030c0;
+    }
+    :root[data-theme="dark"][data-contrast="high"] {
+      --fond: #000000; --fond-2: #000000; --carte: #000000;
+      --texte: #ffffff; --texte-doux: #ffffff; --accent: #ffe600;
+      --accent-2: #ffe600; --bordure: #ffffff;
+      --bouton-fond: #ffe600; --bouton-texte: #000000; --focus: #00e5ff;
+    }
+
+    /* Option accessibilité : police très lisible + espacement du texte */
+    :root[data-font="readable"] {
+      --police-titre-1: "Atkinson Hyperlegible", Arial, sans-serif;
+      --police-titre-2: "Atkinson Hyperlegible", Arial, sans-serif;
+      --police-texte:   "Atkinson Hyperlegible", Arial, sans-serif;
+    }
+    :root[data-spacing="wide"] body { line-height: 2; letter-spacing: .04em; word-spacing: .16em; }
+    :root[data-spacing="wide"] p    { margin-bottom: 2em; }
+
+    /* ======================================================================
+       2. BASE : réinitialisation douce et typographie
+       ====================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      /* % × nombre = taille de texte pilotable (bouton A+ et très grands écrans) */
+      font-size: calc(var(--base-size) * var(--scale));
+      scroll-behavior: smooth;
+      scroll-padding-top: 6rem;      /* les ancres ne passent pas sous l'en-tête */
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--police-texte);
+      font-size: 1.125rem;           /* 18px : confortable pour la lecture */
+      line-height: 1.7;              /* AAA : au moins 1,5 */
+      color: var(--texte);
+      background: var(--fond);
+      overflow-x: hidden;            /* aucune barre de défilement horizontale */
+      transition: background-color .4s, color .4s;
+    }
+
+    /* TITRES H1 → H6 : calligraphie manuscrite italique de la charte */
+    h1, h2 { font-family: var(--police-titre-1); font-weight: 400; line-height: 1.1; color: var(--accent); margin: 0 0 .5em; }
+    h3, h4, h5, h6 { font-family: var(--police-titre-2); font-style: italic; font-weight: 700; line-height: 1.2; color: var(--accent); margin: 0 0 .5em; }
+    /* clamp(min, idéal, max) : le titre s'adapte à la largeur de l'écran */
+    h1 { font-size: clamp(3.4rem, 2rem + 7vw, 9rem); }
+    h2 { font-size: clamp(2.6rem, 1.6rem + 4vw, 5.5rem); }
+    h3 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.4rem); }
+    h4 { font-size: 1.5rem; }
+    h5 { font-size: 1.3rem; }
+    h6 { font-size: 1.15rem; }
+    :root[data-font="readable"] h1, :root[data-font="readable"] h2 { font-weight: 700; font-style: normal; }
+
+    p { margin: 0 0 1.2em; max-width: 70ch; }   /* lignes de 70 caractères max */
+    a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: .08em; }
+    a:hover { text-decoration-thickness: .16em; }
+    img, svg { max-width: 100%; }
+
+    /* FOCUS CLAVIER : anneau épais, toujours visible (critère AAA) */
+    :focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; border-radius: .3rem; }
+
+    /* Texte réservé aux lecteurs d'écran */
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+    /* Lien d'évitement : premier élément atteint avec la touche Tab */
+    .skip-link { position: fixed; top: -6rem; left: 1rem; z-index: 1000; padding: .8rem 1.2rem; background: var(--bouton-fond); color: var(--bouton-texte); border-radius: .6rem; font-weight: 700; }
+    .skip-link:focus { top: 1rem; }
+
+    /* Conteneur central. Sur écran géant (TV) il s'élargit jusqu'à 120rem. */
+    .conteneur { width: min(100% - 2.5rem, 78rem); margin-inline: auto; position: relative; z-index: 2; }
+    @media (min-width: 1920px) { .conteneur { width: min(100% - 6rem, 100rem); } }
+    @media (min-width: 2560px) { .conteneur { width: min(100% - 10rem, 130rem); } }
+
+    /* TRÈS GRANDS ÉCRANS : on agrandit tout le texte proportionnellement */
+    @media (min-width: 1920px) { :root { --base-size: 118%; } }
+    @media (min-width: 2560px) { :root { --base-size: 150%; } }
+    @media (min-width: 3840px) { :root { --base-size: 230%; } }
+
+    /* ======================================================================
+       3. BOUTONS (zone cliquable minimale 48×48px : norme AAA = 44px)
+       ====================================================================== */
+    .bouton {
+      display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+      min-height: 3rem; min-width: 3rem; padding: .8rem 1.6rem;
+      font: 700 1.05rem/1.2 var(--police-texte);
+      color: var(--bouton-texte); background: var(--bouton-fond);
+      border: 2px solid var(--bouton-fond); border-radius: 999px;
+      text-decoration: none; cursor: pointer;
+      transition: transform .25s, box-shadow .25s, background-color .25s;
+    }
+    .bouton:hover { transform: translateY(-3px); box-shadow: var(--ombre); }
+    .bouton--contour { background: transparent; color: var(--accent); border-color: var(--accent); }
+    .bouton svg { width: 1.4rem; height: 1.4rem; flex: none; }
+    .icone { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ======================================================================
+       4. EN-TÊTE ET MENU BURGER
+       ====================================================================== */
+    .entete { position: sticky; top: 0; z-index: 50; background: var(--voile); backdrop-filter: blur(14px); border-bottom: 1px solid var(--bordure); }
+    .entete__barre { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.5rem; }
+    .logo { font-family: var(--police-titre-1); font-size: clamp(2rem, 1.4rem + 1.6vw, 2.8rem); color: var(--accent); text-decoration: none; line-height: 1; white-space: nowrap; }
+    :root[data-font="readable"] .logo { font-family: var(--police-titre-2); font-weight: 700; }
+    .entete__outils { display: flex; align-items: center; gap: .5rem; }
+
+    .btn-rond { display: inline-grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; border: 2px solid var(--bordure); background: var(--carte); color: var(--accent); cursor: pointer; transition: transform .3s, border-color .3s; }
+    .btn-rond:hover { transform: rotate(18deg) scale(1.06); border-color: var(--accent); }
+
+    /* Bouton thème : on montre la lune en clair, le soleil en sombre */
+    .icone-soleil { display: none; }
+    :root[data-theme="dark"] .icone-soleil { display: block; }
+    :root[data-theme="dark"] .icone-lune { display: none; }
+
+    /* Le burger : 3 traits qui se transforment en croix */
+    .burger { position: relative; }
+    .burger span { position: absolute; left: .85rem; right: .85rem; height: 2px; background: currentColor; border-radius: 2px; transition: transform .4s, opacity .3s; }
+    .burger span:nth-child(1) { top: 1.05rem; }
+    .burger span:nth-child(2) { top: 1.45rem; }
+    .burger span:nth-child(3) { top: 1.85rem; }
+    .burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(.4rem) rotate(45deg); }
+    .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-.4rem) rotate(-45deg); }
+
+    /* MOBILE ET TABLETTE : le menu est un panneau plein écran qui s'ouvre en cercle */
+    .nav {
+      position: fixed; inset: 0; z-index: 40; padding: 6rem 1.5rem 2rem;
+      display: flex; flex-direction: column; justify-content: center;
+      background: radial-gradient(circle at 80% 10%, var(--violet-roi), var(--violet-nuit) 70%);
+      visibility: hidden;                         /* retire les liens du clavier quand fermé */
+      clip-path: circle(0 at calc(100% - 2.5rem) 2.5rem);
+      transition: clip-path .7s cubic-bezier(.7, 0, .2, 1), visibility 0s linear .7s;
+      overflow-y: auto;
+    }
+    .nav.ouvert { visibility: visible; clip-path: circle(150% at calc(100% - 2.5rem) 2.5rem); transition: clip-path .7s cubic-bezier(.7, 0, .2, 1), visibility 0s; }
+    .nav ul { list-style: none; margin: 0; padding: 0; text-align: center; }
+    .nav li { opacity: 0; transform: translateY(1.5rem); transition: opacity .5s, transform .5s; }
+    .nav.ouvert li { opacity: 1; transform: none; transition-delay: calc(.25s + var(--i) * .06s); }
+    .nav a { display: inline-block; padding: .55rem 1rem; font-family: var(--police-titre-2); font-style: italic; font-weight: 700; font-size: clamp(1.9rem, 6vw, 2.6rem); color: #fff; text-decoration: none; }
+    .nav a:hover { color: var(--or-clair); }
+    .nav :focus-visible { outline-color: #ffd166; }
+    .nav .langues { margin-top: 1.5rem; display: flex; justify-content: center; gap: 1rem; }
+    .nav .langues a { font: 700 1.1rem var(--police-texte); border: 2px solid var(--or-clair); border-radius: 999px; color: var(--or-clair); min-width: 3rem; min-height: 3rem; }
+
+    /* ORDINATEUR (≥1024px) : menu horizontal classique, burger masqué */
+    @media (min-width: 1024px) {
+      .burger { display: none; }
+      .nav { position: static; padding: 0; background: none; visibility: visible; clip-path: none; flex-direction: row; overflow: visible; transition: none; }
+      .nav ul { display: flex; align-items: center; gap: .2rem; }
+      .nav li { opacity: 1; transform: none; }
+      .nav a { font: 600 1.02rem var(--police-texte); color: var(--texte); padding: .6rem .85rem; position: relative; }
+      .nav a::after { content: ""; position: absolute; left: .85rem; right: .85rem; bottom: .3rem; height: 2px; background: var(--or); transform: scaleX(0); transition: transform .35s; }
+      .nav a:hover, .nav a:focus-visible { color: var(--accent); }
+      .nav a:hover::after { transform: scaleX(1); }
+      .nav .langues { margin: 0 0 0 .6rem; gap: .3rem; }
+      .nav .langues a { font-size: .95rem; color: var(--accent); border-color: var(--bordure); padding: .4rem .7rem; }
+      .nav :focus-visible { outline-color: var(--focus); }
+    }
+
+    /* ======================================================================
+       5. SCÈNES PARALLAXE
+       Une "scène" (.scene) contient des "calques" (.layer) décoratifs.
+       Le JavaScript déplace chaque calque selon la souris ET le défilement.
+       ====================================================================== */
+    .scene { position: relative; overflow: hidden; isolation: isolate; }
+    .calques { position: absolute; inset: 0; z-index: 0; pointer-events: none; perspective: 1200px; }
+    .layer { position: absolute; will-change: transform; transform-origin: center; }
+    .layer svg, .layer img { display: block; width: 100%; height: auto; }
+
+    /* Image de fond "cover" : déborde de la scène pour ne jamais montrer de bord.
+       TODO : pour mettre ta propre image, écris par exemple dans le HTML :
+       <div class="layer bg-cover" style="--bg:url('assets/img/fond-hero.jpg')"></div> */
+    .bg-cover { inset: -12% 0; width: 100%; background: var(--bg, none) center / cover no-repeat; opacity: .55; }
+
+    /* Couleurs des calques SVG décoratifs */
+    .or { color: var(--or); } .ametyste { color: var(--ametyste); } .violet { color: var(--violet-roi); }
+    :root[data-theme="light"] .calque-doux { opacity: .5; }
+    .calque-flou { filter: blur(3px); }
+
+    /* ---------- HERO (grande section d'accueil) ---------- */
+    .hero { min-height: min(100svh, 70rem); display: grid; align-items: center; padding: 5rem 0;
+      background: radial-gradient(ellipse at 75% 30%, var(--fond-2), var(--fond) 70%); }
+    :root[data-theme="dark"] .hero { background: radial-gradient(ellipse at 75% 30%, #3a1566, var(--fond) 70%); }
+    .hero__grille { display: grid; gap: 3rem; align-items: center; }
+    @media (min-width: 900px) { .hero__grille { grid-template-columns: 1.15fr .85fr; } }
+    .hero__sur-titre { font: 700 .95rem var(--police-texte); letter-spacing: .22em; text-transform: uppercase; color: var(--accent-2); margin: 0 0 1rem; }
+    .hero__texte { font-size: clamp(1.15rem, 1rem + .6vw, 1.7rem); color: var(--texte-doux); }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+
+    /* Portrait dans une arche dorée, incliné en 3D selon la souris (effet "360") */
+    .portrait-zone { perspective: 1000px; display: grid; place-items: center; }
+    .portrait { width: min(100%, 26rem); aspect-ratio: 4 / 5; border-radius: 50% 50% var(--rayon) var(--rayon) / 38% 38% var(--rayon) var(--rayon);
+      border: 4px solid var(--or); box-shadow: 0 0 0 .6rem var(--fond), 0 0 0 calc(.6rem + 2px) var(--or), var(--ombre);
+      overflow: hidden; background: linear-gradient(160deg, var(--violet-roi), var(--violet-nuit)); transform-style: preserve-3d; will-change: transform; }
+    .portrait img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ---------- SECTIONS COURANTES ---------- */
+    .section { padding: clamp(4rem, 3rem + 6vw, 9rem) 0; }
+    .section--alt { background: var(--fond-2); }
+    .section__intro { max-width: 46rem; margin-bottom: 3rem; }
+    .ornement { display: block; width: 8rem; height: 1.4rem; margin: 0 0 1rem; color: var(--or); }
+
+    /* Grille de cartes : s'adapte seule du 1 colonne (mobile) au 4 colonnes (TV) */
+    .grille { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); list-style: none; margin: 0; padding: 0; }
+    .carte { position: relative; padding: 2rem 1.6rem; background: var(--carte); border: 1px solid var(--bordure); border-radius: var(--rayon);
+      box-shadow: 0 .2rem 1rem rgba(42, 17, 70, .08); transition: transform .4s, box-shadow .4s, border-color .4s; }
+    .carte::before { content: ""; position: absolute; inset: .45rem; border: 1px solid var(--or); border-radius: calc(var(--rayon) - .4rem); opacity: .55; pointer-events: none; }
+    .carte:hover { transform: translateY(-.5rem); box-shadow: var(--ombre); border-color: var(--or); }
+    .carte .pictogramme { width: 3rem; height: 3rem; color: var(--or); margin-bottom: 1rem; }
+    .carte p:last-child { margin-bottom: 0; }
+
+    /* Étapes numérotées */
+    .etapes { counter-reset: etape; list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+    .etapes li { counter-increment: etape; position: relative; padding: 4.2rem 1.5rem 1.5rem; background: var(--carte); border: 1px solid var(--bordure); border-radius: var(--rayon); }
+    .etapes li::before { content: counter(etape); position: absolute; top: .6rem; left: 1.3rem; font-family: var(--police-titre-1); font-size: 4rem; line-height: 1; color: var(--or); }
+    :root[data-font="readable"] .etapes li::before { font-family: var(--police-titre-2); font-weight: 700; }
+
+    /* Bande nocturne (appel à l'action) : toujours sombre, texte clair */
+    .nuit { color: #f6effc; background: radial-gradient(ellipse at 20% 20%, #4b1d7a, var(--violet-nuit) 70%); text-align: center; }
+    .nuit h2 { color: var(--or-clair); }
+    .nuit p { margin-inline: auto; color: #e8dcf5; }
+    .nuit .bouton { background: var(--or-clair); border-color: var(--or-clair); color: var(--violet-nuit); }
+    .nuit .bouton--contour { background: transparent; color: var(--or-clair); }
+    .nuit :focus-visible { outline-color: #ffd166; }
+
+    /* FAQ : éléments natifs <details>, accessibles au clavier sans JavaScript */
+    .faq details { background: var(--carte); border: 1px solid var(--bordure); border-radius: var(--rayon); margin-bottom: .9rem; }
+    .faq summary { cursor: pointer; padding: 1.1rem 1.4rem; font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 3.2rem; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; font-size: 1.8rem; line-height: 1; color: var(--accent); transition: transform .3s; }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq details > div { padding: 0 1.4rem 1.2rem; }
+
+    /* Avertissement */
+    .avertissement { font-size: 1rem; color: var(--texte-doux); border-left: 4px solid var(--or); padding-left: 1rem; }
+
+    /* ---------- Apparition douce au défilement ---------- */
+    .reveal { opacity: 0; transform: translateY(2rem); transition: opacity .9s, transform .9s; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ======================================================================
+       6. PIED DE PAGE
+       ====================================================================== */
+    .pied { color: #f6effc; background: var(--violet-nuit); padding: 4rem 0 7rem; }
+    .pied h2 { color: var(--or-clair); font-size: clamp(2.4rem, 2rem + 2vw, 3.6rem); }
+    .pied a { color: var(--or-clair); }
+    .pied :focus-visible { outline-color: #ffd166; }
+    .reseaux { display: flex; flex-wrap: wrap; gap: .8rem; list-style: none; margin: 1.5rem 0 2.5rem; padding: 0; }
+    .reseaux a { display: grid; place-items: center; width: 3.2rem; height: 3.2rem; border: 2px solid var(--or-clair); border-radius: 50%; transition: transform .3s, background-color .3s, color .3s; }
+    .reseaux a:hover { background: var(--or-clair); color: var(--violet-nuit); transform: translateY(-4px) rotate(-8deg); }
+    .reseaux svg { width: 1.5rem; height: 1.5rem; }
+    .liens-legaux { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; list-style: none; padding: 0; margin: 0 0 1.5rem; }
+    .liens-legaux a, .lien-bouton { display: inline-block; min-height: 2.75rem; padding: .5rem 0; font: inherit; color: var(--or-clair); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+    .pied small { color: #d3c4e4; font-size: .95rem; }
+
+    /* ======================================================================
+       7. WIDGETS FLOTTANTS : WhatsApp, accessibilité, cookies
+       ====================================================================== */
+    .flottant { position: fixed; z-index: 60; bottom: 1rem; display: inline-flex; align-items: center; gap: .6rem; min-height: 3.5rem; min-width: 3.5rem; padding: 0 1.1rem; border-radius: 999px; font: 700 1rem var(--police-texte); border: 2px solid transparent; cursor: pointer; text-decoration: none; box-shadow: var(--ombre); }
+    .flottant svg { width: 1.7rem; height: 1.7rem; flex: none; }
+    .flottant--wa { right: 1rem; background: #075e54; color: #fff; }  /* vert foncé : texte blanc AAA */
+    .flottant--wa:hover { background: #054b43; }
+    .flottant--a11y { left: 1rem; background: var(--bouton-fond); color: var(--bouton-texte); }
+    @media (max-width: 520px) { .flottant .libelle { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .flottant { padding: 0; justify-content: center; width: 3.5rem; } }
+    @media (prefers-reduced-motion: no-preference) { .flottant--wa { animation: pulse 3s ease-in-out infinite; } }
+    @keyframes pulse { 0%, 100% { box-shadow: var(--ombre), 0 0 0 0 rgba(7, 94, 84, .5); } 50% { box-shadow: var(--ombre), 0 0 0 .9rem rgba(7, 94, 84, 0); } }
+
+    /* Panneau d'accessibilité */
+    .panneau { position: fixed; z-index: 70; left: 1rem; bottom: 5.5rem; width: min(22rem, calc(100% - 2rem)); max-height: calc(100svh - 7rem); overflow-y: auto; padding: 1.4rem; background: var(--carte); color: var(--texte); border: 2px solid var(--accent); border-radius: var(--rayon); box-shadow: var(--ombre); }
+    .panneau[hidden], .cookies[hidden], .cookies [hidden] { display: none; }
+    .panneau h2 { font-size: 2.4rem; }
+    .panneau .rangee { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .panneau .bouton { padding: .5rem 1rem; min-height: 2.75rem; }
+    .panneau .bouton[aria-pressed="true"] { background: var(--accent); color: var(--fond); border-color: var(--accent); }
+
+    /* Bandeau cookies */
+    .cookies { position: fixed; z-index: 90; left: 0; right: 0; bottom: 0; padding: 1.2rem; background: var(--carte); color: var(--texte); border-top: 4px solid var(--or); box-shadow: 0 -.5rem 2rem rgba(0, 0, 0, .25); max-height: 92svh; overflow-y: auto; }
+    .cookies__interieur { width: min(100%, 64rem); margin-inline: auto; }
+    .cookies h2 { font-size: 2.6rem; margin-bottom: .2em; }
+    .cookies .rangee { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1rem; }
+    .cookies fieldset { border: 1px solid var(--bordure); border-radius: var(--rayon); padding: 1rem 1.2rem; margin: 1rem 0 0; }
+    .cookies legend { padding: 0 .5rem; font-weight: 700; }
+    .choix { display: flex; gap: 1rem; align-items: flex-start; padding: .8rem 0; border-bottom: 1px solid var(--bordure); }
+    .choix:last-of-type { border-bottom: 0; }
+    .choix input { width: 1.6rem; height: 1.6rem; margin-top: .2rem; accent-color: var(--accent); flex: none; }
+    .choix p { margin: 0; font-size: 1rem; color: var(--texte-doux); }
+
+    /* ======================================================================
+       8. ACCESSIBILITÉ DU MOUVEMENT
+       Si la personne demande moins d'animations (réglage système ou bouton),
+       on coupe tout : transitions, animations, parallaxe.
+       ====================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+    :root[data-motion="off"] *, :root[data-motion="off"] *::before, :root[data-motion="off"] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    :root[data-motion="off"] .reveal { opacity: 1; transform: none; }
+    :root[data-motion="off"] .nav { transition: none !important; }
+
+    /* Impression : on enlève les décors et widgets */
+    @media print { .calques, .flottant, .panneau, .cookies, .entete { display: none !important; } }
+  </style>
 </head>
+
 <body>
-<h1>L'Enchanteresse | Voyante et Tarologue Professionnelle | France</h1>
-<p>Site en construction... Merci de votre patience.</p>
+  <!-- ======================================================================
+       BIBLIOTHÈQUE DE SYMBOLES SVG
+       Définis UNE fois ici, réutilisés partout avec <use href="#nom">.
+       Ce bloc est caché (aria-hidden) : c'est purement décoratif/technique.
+       ====================================================================== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Pentacle (étoile à 5 branches dans un cercle) -->
+      <symbol id="s-pentacle" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="1"/><polygon points="50,6 76.5,87 7.5,37 92.5,37 23.5,87" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+      <!-- Croissant de lune -->
+      <symbol id="s-lune" viewBox="0 0 100 100"><path d="M65 10 A42 42 0 1 0 90 72 A34 34 0 1 1 65 10Z" fill="currentColor"/></symbol>
+      <!-- Étincelle à 4 branches -->
+      <symbol id="s-etincelle" viewBox="0 0 100 100"><path d="M50 0 C54 30 70 46 100 50 C70 54 54 70 50 100 C46 70 30 54 0 50 C30 46 46 30 50 0Z" fill="currentColor"/></symbol>
+      <!-- Cristal d'améthyste -->
+      <symbol id="s-cristal" viewBox="0 0 60 120"><polygon points="30,0 55,35 45,120 15,120 5,35" fill="currentColor" opacity=".85"/><polyline points="30,0 30,120 M5,35 L55,35 M30,0 L15,120 M30,0 L45,120" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.2"/></symbol>
+      <!-- Ornement horizontal doré -->
+      <symbol id="s-ornement" viewBox="0 0 160 24"><path d="M0 12 H62 M98 12 H160" stroke="currentColor" stroke-width="1.5"/><path d="M80 2 L86 12 L80 22 L74 12Z" fill="currentColor"/><circle cx="66" cy="12" r="2.5" fill="currentColor"/><circle cx="94" cy="12" r="2.5" fill="currentColor"/></symbol>
+      <!-- Pictogrammes de cartes -->
+      <symbol id="s-coeur" viewBox="0 0 100 100"><path d="M50 88 C10 58 5 30 25 18 C38 10 48 18 50 28 C52 18 62 10 75 18 C95 30 90 58 50 88Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></symbol>
+      <symbol id="s-soleil" viewBox="0 0 100 100"><circle cx="50" cy="50" r="18" fill="none" stroke="currentColor" stroke-width="4"/><path d="M50 8V24M50 76V92M8 50H24M76 50H92M20 20L31 31M69 69L80 80M80 20L69 31M31 69L20 80" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+      <symbol id="s-feuille" viewBox="0 0 100 100"><path d="M20 80 C20 40 50 15 85 15 C85 55 60 85 20 80Z M20 80 L60 40" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+      <!-- Icônes d'interface (style trait, 24x24) -->
+      <symbol id="i-lune" viewBox="0 0 24 24"><path d="M21 13.5A9 9 0 1 1 10.500 3 7 7 0 0 0 21 13.500Z"/></symbol>
+      <symbol id="i-soleil" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M19.100 4.900l-1.400 1.400M6.300 17.700l-1.400 1.400"/></symbol>
+      <symbol id="i-acces" viewBox="0 0 24 24"><circle cx="12" cy="4.500" r="2"/><path d="M4 8.500l8 1.500 8-1.500M12 10v4.500M12 14.500l-3.500 6M12 14.500l3.500 6"/></symbol>
+      <symbol id="i-courrier" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+      <symbol id="i-fleche" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <!-- Logos réseaux sociaux (simplifiés ; tu peux les remplacer par les officiels) -->
+      <symbol id="r-tiktok" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M16.600 2h-3.200v13.200a2.800 2.800 0 1 1-2-2.700V9.200a6.100 6.100 0 1 0 5.300 6V9.100a7.900 7.900 0 0 0 4.500 1.400V7.300a4.700 4.700 0 0 1-4.600-5.300Z"/></symbol>
+      <symbol id="r-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.300" cy="6.700" r="1" fill="currentColor"/></symbol>
+      <symbol id="r-facebook" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M14 8V6.300c0-.8.200-1.300 1.400-1.300H17V2h-2.700C11.500 2 10 3.600 10 6v2H8v3h2v10h4V11h2.800l.4-3Z"/></symbol>
+      <symbol id="r-youtube" viewBox="0 0 24 24"><rect x="2.500" y="5.500" width="19" height="13" rx="4"/><path fill="currentColor" d="M10 9.500v5l4.500-2.500Z"/></symbol>
+      <symbol id="r-whatsapp" viewBox="0 0 24 24"><path d="M3.500 20.500l1.200-4.200A8.500 8.500 0 1 1 8 19.500Z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l1-1.500-2-1-1 .8c-1-.4-1.900-1.300-2.300-2.300l.8-1-1-2Z" fill="currentColor"/></symbol>
+      <symbol id="r-github" viewBox="0 0 24 24"><path d="M9 19c-4 1.200-4-2-6-2.500m12 5v-3.500c0-1 .1-1.400-.5-2 2.800-.3 5.500-1.400 5.500-6a4.600 4.600 0 0 0-1.300-3.200 4.200 4.200 0 0 0-.1-3.200s-1.100-.3-3.500 1.300a12 12 0 0 0-6.200 0C6.500 2.800 5.400 3.100 5.400 3.100a4.200 4.200 0 0 0-.1 3.200A4.600 4.600 0 0 0 4 9.500c0 4.600 2.700 5.700 5.500 6-.6.600-.6 1.200-.5 2V21"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- LIEN D'ÉVITEMENT : premier élément focalisable, saute directement au contenu -->
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+  <!-- ======================================================================
+       EN-TÊTE : logo, menu principal, bouton thème, burger
+       ====================================================================== -->
+  <header class="entete">
+    <div class="conteneur entete__barre">
+      <a class="logo" href="#accueil" aria-label="L'Enchanteresse, retour à l'accueil">L'Enchanteresse</a>
+
+      <div class="entete__outils">
+        <!-- Bouton clair/sombre : son libellé est mis à jour par le JavaScript -->
+        <button type="button" class="btn-rond" id="btn-theme" aria-label="Passer en mode sombre">
+          <svg class="icone icone-lune" aria-hidden="true"><use href="#i-lune"/></svg>
+          <svg class="icone icone-soleil" aria-hidden="true"><use href="#i-soleil"/></svg>
+        </button>
+
+        <!-- Bouton burger : aria-expanded indique l'état ouvert/fermé aux lecteurs d'écran -->
+        <button type="button" class="btn-rond burger" id="btn-burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav class="nav" id="menu" aria-label="Navigation principale">
+          <ul>
+            <li style="--i:0"><a href="#accueil">Accueil</a></li>
+            <li style="--i:1"><a href="#apropos">À propos</a></li>
+            <li style="--i:2"><a href="#services">Consultations</a></li>
+            <li style="--i:3"><a href="#questions">Vos questions</a></li>
+            <li style="--i:4"><a href="#deroulement">Déroulement</a></li>
+            <li style="--i:5"><a href="#faq">FAQ</a></li>
+            <li style="--i:6"><a href="#contact">Contact</a></li>
+            <!-- CHOIX DE LANGUE. TODO : crée les dossiers /en/ et /sr/ plus tard.
+                 "lang" indique la langue du lien aux lecteurs d'écran. -->
+            <li class="langues" style="--i:7">
+              <a href="#accueil" lang="fr" hreflang="fr" aria-current="true" aria-label="Français (langue actuelle)">FR</a>
+              <a href="en/" lang="en" hreflang="en" aria-label="English version">EN</a>
+              <a href="sr/" lang="sr" hreflang="sr" aria-label="Srpska verzija">SR</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+
+    <!-- ====================================================================
+         HERO : la grande bannière d'accueil. C'est ici que se trouve l'unique <h1>.
+         ==================================================================== -->
+    <section class="scene hero" id="accueil" data-scene aria-labelledby="titre-principal">
+
+      <!-- CALQUES PARALLAXE (décoratifs : aria-hidden = ignorés des lecteurs d'écran)
+           Réglages de chaque calque (attributs data-) :
+             data-depth = force de l'effet souris (en pixels)
+             data-sx    = déplacement HORIZONTAL au défilement
+             data-sy    = déplacement VERTICAL au défilement
+             (sx + sy ensemble = déplacement en DIAGONALE)
+             data-rot   = rotation au défilement (degrés)
+             data-spin  = tour complet (360) pendant la traversée de la scène
+           Valeur négative = sens inverse. Joue avec les chiffres : c'est le plus amusant ! -->
+      <div class="calques" aria-hidden="true">
+
+        <!-- FOND "COVER" : TODO ajoute --bg:url('assets/img/ton-fond.jpg') pour le voir -->
+        <div class="layer bg-cover" data-depth="8" data-sy="-60"></div>
+
+        <!-- Grand croissant doré (haut gauche) -->
+        <div class="layer or calque-doux" style="top:6%; left:-4%; width:clamp(9rem, 22vw, 26rem)" data-depth="30" data-sx="60" data-sy="-90" data-rot="-12">
+          <svg viewBox="0 0 100 100"><use href="#s-lune"/></svg>
+        </div>
+
+        <!-- Pentacle géant qui fait UN TOUR COMPLET (360°) pendant le défilement -->
+        <div class="layer or calque-doux" style="top:8%; right:-6%; width:clamp(10rem, 26vw, 30rem)" data-depth="-24" data-sx="-50" data-sy="70" data-spin="360">
+          <svg viewBox="0 0 100 100"><use href="#s-pentacle"/></svg>
+        </div>
+
+        <!-- Cristaux d'améthyste -->
+        <div class="layer ametyste" style="bottom:4%; left:6%; width:clamp(2.5rem, 6vw, 7rem)" data-depth="45" data-sx="-40" data-sy="-130" data-rot="14">
+          <svg viewBox="0 0 60 120"><use href="#s-cristal"/></svg>
+        </div>
+        <div class="layer ametyste calque-flou" style="bottom:-2%; right:10%; width:clamp(3rem, 8vw, 9rem)" data-depth="-55" data-sx="70" data-sy="-160" data-rot="-18">
+          <svg viewBox="0 0 60 120"><use href="#s-cristal"/></svg>
+        </div>
+
+        <!-- Étincelles : petites, rapides, dans toutes les directions -->
+        <div class="layer or" style="top:22%; left:38%; width:1.6rem" data-depth="60" data-sx="90" data-sy="-40" data-spin="360"><svg viewBox="0 0 100 100"><use href="#s-etincelle"/></svg></div>
+        <div class="layer ametyste" style="top:60%; left:12%; width:1.1rem" data-depth="-70" data-sx="-60" data-sy="80" data-spin="-360"><svg viewBox="0 0 100 100"><use href="#s-etincelle"/></svg></div>
+        <div class="layer or" style="top:15%; right:30%; width:1.2rem" data-depth="80" data-sx="50" data-sy="110"><svg viewBox="0 0 100 100"><use href="#s-etincelle"/></svg></div>
+        <div class="layer ametyste" style="bottom:22%; right:4%; width:1.8rem" data-depth="-40" data-sx="-100" data-sy="-60" data-spin="360"><svg viewBox="0 0 100 100"><use href="#s-etincelle"/></svg></div>
+        <div class="layer or" style="bottom:12%; left:46%; width:1rem" data-depth="50" data-sx="80" data-sy="-90"><svg viewBox="0 0 100 100"><use href="#s-etincelle"/></svg></div>
+
+        <!-- ====== TODO : TES PNG TRANSPARENTS (Gemini / Photoshop) ======
+             Copie ce modèle autant de fois que tu veux, dans n'importe quelle section.
+             Mets l'image dans assets/img/ puis règle position, taille et data-… :
+
+             <div class="layer" style="top:30%; left:5%; width:14rem"
+                  data-depth="40" data-sx="60" data-sy="-80" data-rot="10">
+               <img src="assets/img/calque-chat-noir.png" alt="" width="600" height="600" loading="lazy">
+             </div>
+
+             Conseil : un alt="" vide dit aux lecteurs d'écran "image décorative". -->
+      </div>
+
+      <div class="conteneur hero__grille">
+        <div>
+          <p class="hero__sur-titre">Voyance · Tarot · Clairvoyance</p>
+          <h1 id="titre-principal">L'Enchanteresse</h1>
+          <p class="hero__texte">Voyante, clairvoyante et tarologue professionnelle en France. Des consultations en ligne et à distance, personnalisées, pour éclairer l'amour, le travail, le business, la santé et vos choix de vie.</p>
+
+          <div class="hero__actions">
+            <!-- WHATSAPP : TODO remplace 33600000000 par ton numéro, sans "+" ni espaces.
+                 Exemple France : 06 12 34 56 78 devient 33612345678 -->
+            <a class="bouton" href="https://wa.me/33600000000?text=Bonjour%20L%27Enchanteresse%2C%20je%20souhaite%20une%20consultation." target="_blank" rel="noopener noreferrer">
+              <svg class="icone" aria-hidden="true"><use href="#r-whatsapp"/></svg>
+              Consulter sur WhatsApp <span class="sr-only">(s'ouvre dans un nouvel onglet)</span>
+            </a>
+            <!-- LIVE TIKTOK : TODO remplace par le vrai lien de ton live -->
+            <a class="bouton bouton--contour" href="https://www.tiktok.com/@enchanteresse/live" target="_blank" rel="noopener noreferrer">
+              <svg class="icone" aria-hidden="true"><use href="#r-tiktok"/></svg>
+              Rejoindre le Live TikTok <span class="sr-only">(s'ouvre dans un nouvel onglet)</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Portrait : se penche en 3D quand la souris bouge (data-tilt) -->
+        <div class="portrait-zone">
+          <div class="portrait" data-tilt>
+            <!-- TODO : place ton portrait dans assets/img/portrait-enchanteresse.jpg
+                 Si l'image est absente, un dégradé violet s'affiche à la place. -->
+            <img src="assets/img/portrait-enchanteresse.jpg" width="800" height="1000" fetchpriority="high"
+                 alt="L'Enchanteresse, cheveux bordeaux et bijoux dorés, entourée de ses cartes de tarot, d'une boule de cristal et de son chat noir"
+                 onerror="this.remove()">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         À PROPOS
+         ==================================================================== -->
+    <section class="section scene" id="apropos" data-scene aria-labelledby="titre-apropos">
+      <div class="calques" aria-hidden="true">
+        <div class="layer ametyste calque-doux" style="top:10%; right:-3%; width:clamp(6rem, 14vw, 16rem)" data-depth="20" data-sx="-80" data-sy="60" data-rot="20"><svg viewBox="0 0 100 100"><use href="#s-lune"/></svg></div>
+        <div class="layer or" style="bottom:8%; left:3%; width:1.5rem" data-depth="50" data-sx="70" data-sy="-70" data-spin="360"><svg viewBox="0 0 100 100"><use href="#s-etincelle"/></svg></div>
+      </div>
+      <div class="conteneur reveal">
+        <svg class="ornement" aria-hidden="true"><use href="#s-ornement"/></svg>
+        <h2 id="titre-apropos">À propos</h2>
+        <p>L'Enchanteresse est une voyante et une médium intuitive professionnelle. Reconnue pour son professionnalisme et un véritable don de clairvoyance, elle ressent et perçoit ce qui se cache derrière chaque question, et apporte des conseils clairs et sincères.</p>
+        <p>Elle s'appuie sur le tirage de cartes, les tirages croisés (plusieurs tirages comparés entre eux) et ses propres perceptions intuitives. Elle perçoit aussi l'énergie et les ressentis de la personne en face d'elle et de la situation qu'elle apporte.</p>
+        <p>Chaque consultation est personnalisée selon votre question, sans prédiction générique.</p>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SERVICES
+         ==================================================================== -->
+    <section class="section section--alt scene" id="services" data-scene aria-labelledby="titre-services">
+      <div class="calques" aria-hidden="true">
+        <div class="layer or calque-doux" style="top:-6%; left:-5%; width:clamp(8rem, 18vw, 22rem)" data-depth="25" data-sx="60" data-sy="50" data-spin="360"><svg viewBox="0 0 100 100"><use href="#s-pentacle"/></svg></div>
+        <div class="layer ametyste" style="bottom:6%; right:5%; width:clamp(2rem, 5vw, 5rem)" data-depth="-40" data-sx="-60" data-sy="-100" data-rot="-15"><svg viewBox="0 0 60 120"><use href="#s-cristal"/></svg></div>
+      </div>
+      <div class="conteneur">
+        <div class="section__intro reveal">
+          <svg class="ornement" aria-hidden="true"><use href="#s-ornement"/></svg>
+          <h2 id="titre-services">Mes consultations</h2>
+          <p>Quatre façons d'éclairer votre situation, selon votre question et votre sensibilité.</p>
+        </div>
+        <ul class="grille">
+          <li class="carte reveal">
+            <svg class="pictogramme" aria-hidden="true"><use href="#s-pentacle"/></svg>
+            <h3>Tirage de cartes de tarot</h3>
+            <p>Des tirages détaillés avec une explication claire des cartes et de leur symbolisme.</p>
+          </li>
+          <li class="carte reveal">
+            <svg class="pictogramme" aria-hidden="true"><use href="#s-etincelle"/></svg>
+            <h3>Tirages croisés</h3>
+            <p>Plusieurs tirages combinés pour confirmer et affiner les réponses.</p>
+          </li>
+          <li class="carte reveal">
+            <svg class="pictogramme" aria-hidden="true"><use href="#s-lune"/></svg>
+            <h3>Clairvoyance et voyance intuitive</h3>
+            <p>Des perceptions sur les personnes, les situations et ce qui peut venir.</p>
+          </li>
+          <li class="carte reveal">
+            <svg class="pictogramme" aria-hidden="true"><use href="#s-coeur"/></svg>
+            <h3>Ressentis</h3>
+            <p>Ce qu'une personne ressent ou pense de vous, ou d'une situation.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         DOMAINES / QUESTIONS
+         ==================================================================== -->
+    <section class="section scene" id="questions" data-scene aria-labelledby="titre-questions">
+      <div class="calques" aria-hidden="true">
+        <div class="layer or calque-doux" style="top:4%; right:-4%; width:clamp(7rem, 16vw, 18rem)" data-depth="-20" data-sx="-70" data-sy="80" data-rot="25"><svg viewBox="0 0 100 100"><use href="#s-lune"/></svg></div>
+        <div class="layer ametyste" style="top:50%; left:2%; width:1.3rem" data-depth="60" data-sx="90" data-sy="-50" data-spin="-360"><svg viewBox="0 0 100 100"><use href="#s-etincelle"/></svg></div>
+      </div>
+      <div class="conteneur">
+        <div class="section__intro reveal">
+          <svg class="ornement" aria-hidden="true"><use href="#s-ornement"/></svg>
+          <h2 id="titre-questions">Les questions auxquelles je réponds</h2>
+        </div>
+        <ul class="grille">
+          <li class="carte reveal">
+            <svg class="pictogramme" aria-hidden="true"><use href="#s-coeur"/></svg>
+            <h3>Amour et relations</h3>
+            <p>Va-t-il ou va-t-elle revenir ? Cette relation est-elle faite pour moi ? Compatibilité, doutes, séparation.</p>
+          </li>
+          <li class="carte reveal">
+            <svg class="pictogramme" aria-hidden="true"><use href="#s-soleil"/></svg>
+            <h3>Carrière et vie professionnelle</h3>
+            <p>Changement d'emploi, promotion, décisions au travail.</p>
+          </li>
+          <li class="carte reveal">
+            <svg class="pictogramme" aria-hidden="true"><use href="#s-etincelle"/></svg>
+            <h3>Business et finances</h3>
+            <p>Projets, partenariats, bon moment pour les décisions importantes.</p>
+          </li>
+          <li class="carte reveal">
+            <svg class="pictogramme" aria-hidden="true"><use href="#s-feuille"/></svg>
+            <h3>Santé et bien-être</h3>
+            <p>Un accompagnement personnel, qui ne remplace pas un avis médical.</p>
+          </li>
+          <li class="carte reveal">
+            <svg class="pictogramme" aria-hidden="true"><use href="#s-lune"/></svg>
+            <h3>Développement personnel et orientation de vie</h3>
+            <p>Choix, blocages, nouveaux départs.</p>
+          </li>
+          <li class="carte reveal">
+            <svg class="pictogramme" aria-hidden="true"><use href="#s-pentacle"/></svg>
+            <h3>Famille et relations</h3>
+            <p>Les liens qui comptent, les tensions et les rapprochements.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         DÉROULEMENT D'UNE CONSULTATION
+         ==================================================================== -->
+    <section class="section section--alt scene" id="deroulement" data-scene aria-labelledby="titre-deroulement">
+      <div class="calques" aria-hidden="true">
+        <div class="layer ametyste calque-doux" style="top:8%; left:-3%; width:clamp(6rem, 13vw, 15rem)" data-depth="30" data-sx="80" data-sy="-60" data-rot="-20"><svg viewBox="0 0 100 100"><use href="#s-lune"/></svg></div>
+      </div>
+      <div class="conteneur">
+        <div class="section__intro reveal">
+          <svg class="ornement" aria-hidden="true"><use href="#s-ornement"/></svg>
+          <h2 id="titre-deroulement">Comment se déroule une consultation</h2>
+        </div>
+        <!-- Liste ORDONNÉE (<ol>) : les lecteurs d'écran annoncent "étape 1 sur 3" -->
+        <ol class="etapes">
+          <li class="reveal"><h3>Envoyez votre question</h3><p>Indiquez votre question, votre prénom et votre date de naissance.</p></li>
+          <li class="reveal"><h3>Recevez votre consultation</h3><p>Une consultation personnalisée, par message, téléphone ou visioconférence.</p></li>
+          <li class="reveal"><h3>Repartez avec des pistes</h3><p>Des conseils clairs et des pistes de réflexion pour avancer.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         APPEL À L'ACTION (bande nocturne, toujours sombre)
+         ==================================================================== -->
+    <section class="section nuit scene" data-scene aria-labelledby="titre-live">
+      <div class="calques" aria-hidden="true">
+        <div class="layer or" style="top:10%; left:8%; width:clamp(8rem, 18vw, 20rem); opacity:.35" data-depth="-30" data-sx="70" data-sy="60" data-spin="360"><svg viewBox="0 0 100 100"><use href="#s-pentacle"/></svg></div>
+        <div class="layer ametyste" style="bottom:10%; right:8%; width:clamp(3rem, 7vw, 8rem)" data-depth="50" data-sx="-80" data-sy="-110" data-rot="16"><svg viewBox="0 0 60 120"><use href="#s-cristal"/></svg></div>
+        <div class="layer or" style="top:20%; right:22%; width:1.4rem" data-depth="70" data-sx="60" data-sy="90" data-spin="360"><svg viewBox="0 0 100 100"><use href="#s-etincelle"/></svg></div>
+        <div class="layer or" style="bottom:25%; left:25%; width:1rem" data-depth="-60" data-sx="-90" data-sy="-50"><svg viewBox="0 0 100 100"><use href="#s-etincelle"/></svg></div>
+      </div>
+      <div class="conteneur reveal">
+        <h2 id="titre-live">Retrouvez-moi en direct</h2>
+        <p>Rejoignez le Live TikTok de L'Enchanteresse pour poser vos questions et vivre un tirage en direct, ou écrivez-moi directement sur WhatsApp.</p>
+        <div class="hero__actions" style="justify-content:center">
+          <a class="bouton" href="https://www.tiktok.com/@enchanteresse/live" target="_blank" rel="noopener noreferrer"><svg class="icone" aria-hidden="true"><use href="#r-tiktok"/></svg>Live TikTok <span class="sr-only">(s'ouvre dans un nouvel onglet)</span></a>
+          <a class="bouton bouton--contour" href="https://wa.me/33600000000" target="_blank" rel="noopener noreferrer"><svg class="icone" aria-hidden="true"><use href="#r-whatsapp"/></svg>WhatsApp <span class="sr-only">(s'ouvre dans un nouvel onglet)</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FAQ (utile pour le référencement : Google adore les questions/réponses)
+         ==================================================================== -->
+    <section class="section" id="faq" aria-labelledby="titre-faq">
+      <div class="conteneur faq">
+        <div class="section__intro reveal">
+          <svg class="ornement" aria-hidden="true"><use href="#s-ornement"/></svg>
+          <h2 id="titre-faq">Questions fréquentes</h2>
+        </div>
+        <div class="reveal">
+          <details>
+            <summary>Les consultations se font-elles à distance ?</summary>
+            <div><p>Oui. Les consultations ont lieu en ligne et à distance, par message, téléphone ou visioconférence.</p></div>
+          </details>
+          <details>
+            <summary>Quelles informations dois-je fournir ?</summary>
+            <div><p>Votre question, votre prénom et votre date de naissance suffisent pour commencer.</p></div>
+          </details>
+          <details>
+            <summary>Une consultation remplace-t-elle un avis médical, juridique ou financier ?</summary>
+            <div><p>Non. Les consultations sont proposées à titre d'orientation et ne remplacent pas l'avis d'un professionnel de santé, d'un juriste ou d'un conseiller financier.</p></div>
+          </details>
+          <details>
+            <summary>Quelle est la différence entre un tirage simple et un tirage croisé ?</summary>
+            <div><p>Un tirage croisé combine plusieurs tirages comparés entre eux, afin de confirmer et d'affiner les réponses.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CONTACT
+         ==================================================================== -->
+    <section class="section section--alt" id="contact" aria-labelledby="titre-contact">
+      <div class="conteneur reveal">
+        <svg class="ornement" aria-hidden="true"><use href="#s-ornement"/></svg>
+        <h2 id="titre-contact">Contact et réservation</h2>
+        <p>Envoyez votre question, votre prénom et votre date de naissance : vous recevrez une réponse personnalisée.</p>
+        <div class="hero__actions">
+          <!-- mailto avec sujet et corps pré-remplis (%0A = retour à la ligne) -->
+          <a class="bouton" href="mailto:enchanteresse-contact@proton.me?subject=Demande%20de%20consultation&body=Ma%20question%20%3A%0A%0AMon%20pr%C3%A9nom%20%3A%0A%0AMa%20date%20de%20naissance%20%3A">
+            <svg class="icone" aria-hidden="true"><use href="#i-courrier"/></svg>enchanteresse-contact@proton.me
+          </a>
+          <a class="bouton bouton--contour" href="https://wa.me/33600000000" target="_blank" rel="noopener noreferrer">
+            <svg class="icone" aria-hidden="true"><use href="#r-whatsapp"/></svg>Écrire sur WhatsApp <span class="sr-only">(s'ouvre dans un nouvel onglet)</span>
+          </a>
+        </div>
+        <p class="avertissement" style="margin-top:2rem">Les consultations sont proposées à titre d'orientation. Elles ne remplacent pas un avis médical, juridique ou financier.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       PIED DE PAGE : réseaux sociaux, liens légaux, gestion des cookies
+       ====================================================================== -->
+  <footer class="pied">
+    <div class="conteneur">
+      <h2>Suivez L'Enchanteresse</h2>
+      <!-- TODO : remplace chaque "#" ou lien d'exemple par ton vrai profil -->
+      <ul class="reseaux">
+        <li><a href="https://www.tiktok.com/@enchanteresse" target="_blank" rel="noopener noreferrer" aria-label="TikTok (nouvel onglet)"><svg class="icone" aria-hidden="true"><use href="#r-tiktok"/></svg></a></li>
+        <li><a href="https://www.instagram.com/enchanteresse" target="_blank" rel="noopener noreferrer" aria-label="Instagram (nouvel onglet)"><svg class="icone" aria-hidden="true"><use href="#r-instagram"/></svg></a></li>
+        <li><a href="https://www.facebook.com/enchanteresse" target="_blank" rel="noopener noreferrer" aria-label="Facebook (nouvel onglet)"><svg class="icone" aria-hidden="true"><use href="#r-facebook"/></svg></a></li>
+        <li><a href="https://www.youtube.com/@enchanteresse" target="_blank" rel="noopener noreferrer" aria-label="YouTube (nouvel onglet)"><svg class="icone" aria-hidden="true"><use href="#r-youtube"/></svg></a></li>
+        <li><a href="https://wa.me/33600000000" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (nouvel onglet)"><svg class="icone" aria-hidden="true"><use href="#r-whatsapp"/></svg></a></li>
+        <li><a href="https://github.com/enchanteresse-siteweb" target="_blank" rel="noopener noreferrer" aria-label="GitHub (nouvel onglet)"><svg class="icone" aria-hidden="true"><use href="#r-github"/></svg></a></li>
+        <li><a href="mailto:enchanteresse-contact@proton.me" aria-label="Envoyer un e-mail"><svg class="icone" aria-hidden="true"><use href="#i-courrier"/></svg></a></li>
+      </ul>
+
+      <ul class="liens-legaux">
+        <!-- TODO : crée ces pages (obligatoires en France) -->
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+        <li><a href="confidentialite.html">Politique de confidentialité</a></li>
+        <li><button type="button" class="lien-bouton" id="btn-cookies-ouvrir">Gérer mes cookies</button></li>
+        <li><a href="en/" lang="en" hreflang="en">English</a></li>
+        <li><a href="sr/" lang="sr" hreflang="sr">Srpski</a></li>
+      </ul>
+      <small>© <span id="annee">2026</span> L'Enchanteresse. Tous droits réservés.</small>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       WIDGETS FLOTTANTS
+       ====================================================================== -->
+  <!-- Bouton WhatsApp fixe (TODO : mets ton numéro comme plus haut) -->
+  <a class="flottant flottant--wa" href="https://wa.me/33600000000?text=Bonjour%20L%27Enchanteresse" target="_blank" rel="noopener noreferrer">
+    <svg class="icone" aria-hidden="true"><use href="#r-whatsapp"/></svg>
+    <span class="libelle">Appeler / écrire sur WhatsApp</span><span class="sr-only">(s'ouvre dans un nouvel onglet)</span>
+  </a>
+
+  <!-- Bouton + panneau d'accessibilité -->
+  <button type="button" class="flottant flottant--a11y" id="btn-a11y" aria-expanded="false" aria-controls="panneau-a11y">
+    <svg class="icone" aria-hidden="true"><use href="#i-acces"/></svg>
+    <span class="libelle">Accessibilité</span>
+  </button>
+
+  <div class="panneau" id="panneau-a11y" role="dialog" aria-labelledby="titre-a11y" hidden>
+    <h2 id="titre-a11y">Accessibilité</h2>
+    <p style="font-size:1rem">Adaptez le site à vos besoins. Vos choix sont mémorisés sur cet appareil.</p>
+    <p class="sr-only" id="a11y-statut" role="status" aria-live="polite"></p>
+    <div class="rangee" role="group" aria-label="Taille du texte">
+      <button type="button" class="bouton bouton--contour" data-a11y="plus" aria-label="Agrandir le texte">A+</button>
+      <button type="button" class="bouton bouton--contour" data-a11y="moins" aria-label="Réduire le texte">A−</button>
+    </div>
+    <div class="rangee">
+      <button type="button" class="bouton bouton--contour" data-a11y="contrast" aria-pressed="false">Contraste élevé</button>
+      <button type="button" class="bouton bouton--contour" data-a11y="font" aria-pressed="false">Police lisible</button>
+      <button type="button" class="bouton bouton--contour" data-a11y="spacing" aria-pressed="false">Texte aéré</button>
+      <button type="button" class="bouton bouton--contour" data-a11y="motion" aria-pressed="false">Arrêter les animations</button>
+    </div>
+    <div class="rangee">
+      <button type="button" class="bouton" data-a11y="reset">Réinitialiser</button>
+      <button type="button" class="bouton bouton--contour" id="btn-a11y-fermer">Fermer</button>
+    </div>
+  </div>
+
+  <!-- BANDEAU COOKIES (conforme CNIL : "Tout refuser" aussi visible que "Tout accepter",
+       choix par catégorie, consentement valable 6 mois, modifiable à tout moment) -->
+  <section class="cookies" id="cookies" role="dialog" aria-labelledby="titre-cookies" aria-describedby="texte-cookies" hidden>
+    <div class="cookies__interieur">
+      <h2 id="titre-cookies">Vos choix sur les cookies</h2>
+      <p id="texte-cookies">Ce site utilise des cookies essentiels à son fonctionnement. Avec votre accord, d'autres cookies peuvent mesurer l'audience ou afficher des contenus de réseaux sociaux. Vous pouvez changer d'avis à tout moment depuis le bas de page.</p>
+
+      <div id="cookies-choix" hidden>
+        <form id="form-cookies">
+          <fieldset>
+            <legend>Catégories de cookies</legend>
+            <label class="choix"><input type="checkbox" checked disabled><span><strong>Essentiels</strong><p>Indispensables au fonctionnement du site (ex. mémoriser votre choix de cookies). Toujours actifs.</p></span></label>
+            <label class="choix"><input type="checkbox" name="confort"><span><strong>Confort d'affichage</strong><p>Mémorise vos réglages de thème clair/sombre et d'accessibilité.</p></span></label>
+            <label class="choix"><input type="checkbox" name="mesure"><span><strong>Mesure d'audience</strong><p>Statistiques de fréquentation anonymisées pour améliorer le site.</p></span></label>
+            <label class="choix"><input type="checkbox" name="medias"><span><strong>Réseaux sociaux et vidéos</strong><p>Contenus intégrés de TikTok, YouTube, etc.</p></span></label>
+            <label class="choix"><input type="checkbox" name="marketing"><span><strong>Publicité et marketing</strong><p>Personnalisation des contenus et des annonces.</p></span></label>
+          </fieldset>
+          <div class="rangee"><button type="submit" class="bouton">Enregistrer mes choix</button></div>
+        </form>
+      </div>
+
+      <div class="rangee" id="cookies-boutons">
+        <button type="button" class="bouton" id="cookies-accepter">Tout accepter</button>
+        <button type="button" class="bouton" id="cookies-refuser">Tout refuser</button>
+        <button type="button" class="bouton bouton--contour" id="cookies-perso" aria-expanded="false" aria-controls="cookies-choix">Personnaliser</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       JAVASCRIPT : le cerveau du site. Chaque bloc est indépendant.
+       ====================================================================== -->
+  <script>
+  (function () {
+    'use strict';
+    const racine = document.documentElement;
+
+    /* Petit utilitaire : lire/écrire dans le stockage du navigateur sans planter
+       s'il est bloqué (navigation privée, cookies refusés…). */
+    const stock = {
+      lire(cle) { try { return JSON.parse(localStorage.getItem(cle)); } catch (e) { return null; } },
+      ecrire(cle, val) { try { localStorage.setItem(cle, JSON.stringify(val)); } catch (e) {} }
+    };
+
+    /* ---------- 1. THÈME CLAIR / SOMBRE ---------- */
+    const btnTheme = document.getElementById('btn-theme');
+    function majBoutonTheme() {
+      const sombre = racine.dataset.theme === 'dark';
+      btnTheme.setAttribute('aria-label', sombre ? 'Passer en mode clair' : 'Passer en mode sombre');
+    }
+    btnTheme.addEventListener('click', () => {
+      racine.dataset.theme = racine.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('ench-theme', racine.dataset.theme); } catch (e) {}
+      majBoutonTheme();
+    });
+    majBoutonTheme();
+
+    /* ---------- 2. MENU BURGER ---------- */
+    const burger = document.getElementById('btn-burger');
+    const menu = document.getElementById('menu');
+    const desktop = window.matchMedia('(min-width: 1024px)');
+
+    function menuOuvert() { return menu.classList.contains('ouvert'); }
+    function basculerMenu(ouvrir) {
+      menu.classList.toggle('ouvert', ouvrir);
+      burger.setAttribute('aria-expanded', String(ouvrir));
+      burger.setAttribute('aria-label', ouvrir ? 'Fermer le menu' : 'Ouvrir le menu');
+      document.body.style.overflow = ouvrir ? 'hidden' : '';   // on fige la page derrière
+      if (ouvrir) menu.querySelector('a').focus();
+    }
+    burger.addEventListener('click', () => basculerMenu(!menuOuvert()));
+    menu.addEventListener('click', e => { if (e.target.closest('a') && !desktop.matches) basculerMenu(false); });
+    desktop.addEventListener('change', () => { if (desktop.matches) basculerMenu(false); });
+
+    document.addEventListener('keydown', e => {
+      if (!menuOuvert() || desktop.matches) return;
+      if (e.key === 'Escape') { basculerMenu(false); burger.focus(); return; }
+      // Piège à focus : Tab tourne dans [burger + liens du menu] uniquement
+      if (e.key === 'Tab') {
+        const liste = [burger, ...menu.querySelectorAll('a')];
+        const premier = liste[0], dernier = liste[liste.length - 1];
+        if (e.shiftKey && document.activeElement === premier) { e.preventDefault(); dernier.focus(); }
+        else if (!e.shiftKey && document.activeElement === dernier) { e.preventDefault(); premier.focus(); }
+      }
+    });
+
+    /* ---------- 3. PANNEAU D'ACCESSIBILITÉ ---------- */
+    const btnA11y = document.getElementById('btn-a11y');
+    const panneau = document.getElementById('panneau-a11y');
+    const statut = document.getElementById('a11y-statut');
+    // Préférences par défaut puis fusion avec ce qui est mémorisé
+    const prefs = Object.assign({ scale: 1, contrast: false, font: false, spacing: false, motion: false }, stock.lire('ench-a11y') || {});
+
+    function appliquerPrefs() {
+      racine.style.setProperty('--scale', prefs.scale);
+      prefs.contrast ? racine.dataset.contrast = 'high' : delete racine.dataset.contrast;
+      prefs.font     ? racine.dataset.font = 'readable' : delete racine.dataset.font;
+      prefs.spacing  ? racine.dataset.spacing = 'wide'  : delete racine.dataset.spacing;
+      prefs.motion   ? racine.dataset.motion = 'off'    : delete racine.dataset.motion;
+      ['contrast', 'font', 'spacing', 'motion'].forEach(k => {
+        const b = panneau.querySelector('[data-a11y="' + k + '"]');
+        if (b) b.setAttribute('aria-pressed', String(prefs[k]));
+      });
+      stock.ecrire('ench-a11y', prefs);
+      demanderRendu();   // la parallaxe se met à jour si on coupe les animations
+    }
+    function ouvrirPanneau(ouvrir) {
+      panneau.hidden = !ouvrir;
+      btnA11y.setAttribute('aria-expanded', String(ouvrir));
+      if (ouvrir) panneau.querySelector('button').focus(); else btnA11y.focus();
+    }
+    btnA11y.addEventListener('click', () => ouvrirPanneau(panneau.hidden));
+    document.getElementById('btn-a11y-fermer').addEventListener('click', () => ouvrirPanneau(false));
+    panneau.addEventListener('keydown', e => { if (e.key === 'Escape') ouvrirPanneau(false); });
+    panneau.addEventListener('click', e => {
+      const b = e.target.closest('[data-a11y]'); if (!b) return;
+      const a = b.dataset.a11y;
+      if (a === 'plus')  prefs.scale = Math.min(1.6, +(prefs.scale + .1).toFixed(2));
+      if (a === 'moins') prefs.scale = Math.max(.8,  +(prefs.scale - .1).toFixed(2));
+      if (a === 'reset') Object.assign(prefs, { scale: 1, contrast: false, font: false, spacing: false, motion: false });
+      if (['contrast', 'font', 'spacing', 'motion'].includes(a)) prefs[a] = !prefs[a];
+      appliquerPrefs();
+      statut.textContent = 'Réglage appliqué.';   // annoncé par les lecteurs d'écran
+    });
+
+    /* ---------- 4. COOKIES ---------- */
+    const CLE_CONSENTEMENT = 'ench-consentement';
+    const SIX_MOIS = 180 * 24 * 3600 * 1000;
+    const bandeau = document.getElementById('cookies');
+    const zoneChoix = document.getElementById('cookies-choix');
+    const btnPerso = document.getElementById('cookies-perso');
+    const boutons = document.getElementById('cookies-boutons');
+    const form = document.getElementById('form-cookies');
+
+    function lireConsentement() {
+      const c = stock.lire(CLE_CONSENTEMENT);
+      return (c && Date.now() - c.date < SIX_MOIS) ? c : null;   // expire après 6 mois
+    }
+    /* Quand le choix change, on prévient le reste de la page.
+       TODO (futur) : charge ici Google Analytics / TikTok SEULEMENT si autorisé :
+         document.addEventListener('consentement', e => { if (e.detail.mesure) { ...ajouter le script... } }); */
+    function enregistrer(choix) {
+      stock.ecrire(CLE_CONSENTEMENT, { date: Date.now(), choix });
+      document.dispatchEvent(new CustomEvent('consentement', { detail: choix }));
+      bandeau.hidden = true;
+    }
+    function ouvrirBandeau(avecChoix) {
+      bandeau.hidden = false;
+      zoneChoix.hidden = !avecChoix;
+      boutons.hidden = avecChoix;
+      btnPerso.setAttribute('aria-expanded', String(avecChoix));
+      const c = lireConsentement();
+      form.querySelectorAll('input[name]').forEach(i => i.checked = !!(c && c.choix[i.name]));
+      (avecChoix ? form.querySelector('input[name]') : document.getElementById('cookies-accepter')).focus();
+    }
+    document.getElementById('cookies-accepter').addEventListener('click', () => enregistrer({ confort: true, mesure: true, medias: true, marketing: true }));
+    document.getElementById('cookies-refuser').addEventListener('click', () => enregistrer({ confort: false, mesure: false, medias: false, marketing: false }));
+    btnPerso.addEventListener('click', () => ouvrirBandeau(true));
+    document.getElementById('btn-cookies-ouvrir').addEventListener('click', () => ouvrirBandeau(true));
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const d = new FormData(form);
+      enregistrer({ confort: d.has('confort'), mesure: d.has('mesure'), medias: d.has('medias'), marketing: d.has('marketing') });
+    });
+    bandeau.addEventListener('keydown', e => { if (e.key === 'Escape' && !zoneChoix.hidden && lireConsentement()) bandeau.hidden = true; });
+    if (!lireConsentement()) { bandeau.hidden = false; }   // première visite : on affiche le bandeau
+
+    /* ---------- 5. APPARITION AU DÉFILEMENT ---------- */
+    const aRevele = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entrees) => {
+        entrees.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visible'); obs.unobserve(en.target); } });
+      }, { threshold: .12 });
+      aRevele.forEach(el => obs.observe(el));
+    } else { aRevele.forEach(el => el.classList.add('visible')); }
+
+    document.getElementById('annee').textContent = new Date().getFullYear();
+
+    /* ======================================================================
+       6. PARALLAXE — le grand spectacle
+       Trois effets combinés, en même temps :
+         A) SOURIS  : chaque calque suit la souris (profondeur = data-depth)
+         B) 360°    : le portrait et la scène pivotent en 3D avec la souris,
+                      et certains calques font un tour complet au scroll (data-spin)
+         C) SCROLL  : déplacement vertical (data-sy), horizontal (data-sx)
+                      et donc diagonal quand les deux sont présents
+       On utilise requestAnimationFrame : le navigateur dessine à 60 images/s,
+       sans saccade, et uniquement quand quelque chose bouge.
+       ====================================================================== */
+    const reduit = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const scenes = [...document.querySelectorAll('[data-scene]')].map(el => ({
+      el,
+      visible: false,
+      calques: [...el.querySelectorAll('.layer')].map(l => ({
+        l,
+        depth: +l.dataset.depth || 0,
+        sx: +l.dataset.sx || 0,
+        sy: +l.dataset.sy || 0,
+        rot: +l.dataset.rot || 0,
+        spin: +l.dataset.spin || 0
+      })),
+      tilts: [...el.querySelectorAll('[data-tilt]')]
+    }));
+
+    // On ne calcule que les scènes à l'écran (économie de batterie)
+    if ('IntersectionObserver' in window) {
+      const obsScenes = new IntersectionObserver(es => {
+        es.forEach(e => { const s = scenes.find(x => x.el === e.target); if (s) { s.visible = e.isIntersecting; } });
+        demanderRendu();
+      }, { rootMargin: '20% 0px' });
+      scenes.forEach(s => obsScenes.observe(s.el));
+    } else { scenes.forEach(s => s.visible = true); }
+
+    const souris = { x: 0, y: 0 };      // position cible de la souris (-1 à +1)
+    const lisse  = { x: 0, y: 0 };      // position "adoucie" qui rattrape la cible
+    let rafId = 0;
+
+    function animationsAutorisees() { return !(reduit.matches || racine.dataset.motion === 'off'); }
+    function demanderRendu() { if (!rafId) rafId = requestAnimationFrame(rendre); }
+
+    window.addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch') return;                 // pas d'effet souris au doigt
+      souris.x = (e.clientX / window.innerWidth - .5) * 2;
+      souris.y = (e.clientY / window.innerHeight - .5) * 2;
+      demanderRendu();
+    }, { passive: true });
+    window.addEventListener('scroll', demanderRendu, { passive: true });
+    window.addEventListener('resize', demanderRendu);
+    reduit.addEventListener('change', demanderRendu);
+
+    function rendre() {
+      rafId = 0;
+      const autorise = animationsAutorisees();
+
+      // Interpolation : la position adoucie glisse vers la souris (effet "fluide")
+      lisse.x += (souris.x - lisse.x) * .08;
+      lisse.y += (souris.y - lisse.y) * .08;
+      const encore = Math.abs(souris.x - lisse.x) > .001 || Math.abs(souris.y - lisse.y) > .001;
+
+      // Facteur d'échelle : effets plus doux sur mobile, plus amples sur TV
+      const k = Math.min(2.5, Math.max(.5, window.innerWidth / 1440));
+      const vh = window.innerHeight;
+
+      for (const s of scenes) {
+        if (!s.visible) continue;
+
+        if (!autorise) {                                       // animations coupées : on remet tout à zéro
+          s.calques.forEach(c => c.l.style.transform = '');
+          s.tilts.forEach(t => t.style.transform = '');
+          continue;
+        }
+
+        const r = s.el.getBoundingClientRect();
+        // "rel" : -1 quand la scène est tout en bas, 0 au centre de l'écran, +1 tout en haut
+        const rel = ((r.top + r.height / 2) - vh / 2) / vh;
+        // "prog" : 0 quand la scène entre, 1 quand elle sort (sert aux tours complets)
+        const prog = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+
+        for (const c of s.calques) {
+          const tx = lisse.x * c.depth * k + rel * c.sx * k;          // horizontal : souris + scroll
+          const ty = lisse.y * c.depth * k + rel * c.sy * k;          // vertical   : souris + scroll
+          const rz = rel * c.rot + lisse.x * c.depth * .08 + prog * c.spin;  // rotation
+          c.l.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${rz.toFixed(2)}deg)`;
+        }
+
+        // EFFET 360° : le portrait pivote en 3D selon la souris
+        for (const t of s.tilts) {
+          const ry = lisse.x * 14, rx = -lisse.y * 14;
+          t.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+        }
+      }
+      if (encore && autorise) demanderRendu();   // on continue tant que ça glisse
+    }
+
+    appliquerPrefs();
+    demanderRendu();
+  })();
+  </script>
 </body>
 </html>
