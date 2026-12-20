@@ -29,7 +29,7 @@
      rubrique Éditeur)
   ============================================================================
 -->
-<html lang="sr-Latn" data-theme="light">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <!-- "viewport" : indispensable pour le responsive sur mobile.
@@ -37,11 +37,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- TITRE ET DESCRIPTION : ce que Google affiche dans ses résultats -->
-  <title>Pravne napomene – L'Enchanteresse</title>
-  <meta name="description" content="Pravne napomene sajta L'Enchanteresse: izdavač, hosting GitHub Pages, kontakt, lični podaci, kolačići i intelektualna svojina.">
+  <title>Legal notice – L'Enchanteresse</title>
+  <meta name="description" content="Legal notice of the L'Enchanteresse website: publisher, GitHub Pages host, contact, personal data, cookies and intellectual property.">
   <meta name="author" content="L'Enchanteresse">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://enchanteresse-siteweb.github.io/home/mentions-legales-sr.html">
+  <link rel="canonical" href="https://enchanteresse-siteweb.github.io/home/mentions-legales-en.html">
 
   <!-- Couleur de la barre du navigateur sur mobile (clair / sombre) -->
   <meta name="theme-color" content="#fbf8f3" media="(prefers-color-scheme: light)">
@@ -58,15 +58,15 @@
   <!-- OPEN GRAPH / TWITTER : aperçu lors d'un partage (WhatsApp, Facebook…)
        TODO : place une image 1200x630 dans assets/img/ -->
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="sr_RS">
+  <meta property="og:locale" content="en_GB">
   <meta property="og:locale:alternate" content="fr_FR">
-  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:locale:alternate" content="sr_RS">
   <meta property="og:site_name" content="L'Enchanteresse">
-  <meta property="og:title" content="Pravne napomene – L'Enchanteresse">
-  <meta property="og:description" content="Izdavač, hosting, kontakt, lični podaci, kolačići i intelektualna svojina sajta L'Enchanteresse.">
-  <meta property="og:url" content="https://enchanteresse-siteweb.github.io/home/mentions-legales-sr.html">
+  <meta property="og:title" content="Legal notice – L'Enchanteresse">
+  <meta property="og:description" content="Publisher, host, contact, personal data, cookies and intellectual property of the L'Enchanteresse website.">
+  <meta property="og:url" content="https://enchanteresse-siteweb.github.io/home/mentions-legales-en.html">
   <meta property="og:image" content="https://raw.githubusercontent.com/enchanteresse-siteweb/about/main/partage-1200x630.jpeg">
-  <meta property="og:image:alt" content="L'Enchanteresse okružena tarot kartama, kristalnom kuglom i crnom mačkom">
+  <meta property="og:image:alt" content="L'Enchanteresse surrounded by tarot cards, a crystal ball and a black cat">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- DONNÉES STRUCTURÉES (JSON-LD) : aident Google à comprendre l'activité.
@@ -75,14 +75,14 @@
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Pravne napomene",
-    "url": "https://enchanteresse-siteweb.github.io/home/mentions-legales-sr.html",
-    "inLanguage": "sr",
+    "name": "Legal notice",
+    "url": "https://enchanteresse-siteweb.github.io/home/mentions-legales-en.html",
+    "inLanguage": "en",
     "dateModified": "2026-12-19",
     "isPartOf": {
       "@type": "WebSite",
       "name": "L'Enchanteresse",
-      "url": "https://enchanteresse-siteweb.github.io/home/sr.html"
+      "url": "https://enchanteresse-siteweb.github.io/home/en.html"
     },
     "about": {
       "@type": "ProfessionalService",
@@ -556,42 +556,42 @@
   </svg>
 
   <!-- LIEN D'ÉVITEMENT : premier élément focalisable, saute directement au contenu -->
-  <a class="skip-link" href="#contenu">Pređi na glavni sadržaj</a>
+  <a class="skip-link" href="#contenu">Skip to main content</a>
 
   <!-- ======================================================================
        EN-TÊTE : logo, menu principal, bouton thème, burger
        ====================================================================== -->
   <header class="entete">
     <div class="conteneur entete__barre">
-      <a class="logo" href="sr.html" aria-label="L'Enchanteresse, povratak na početnu">L'Enchanteresse</a>
+      <a class="logo" href="en.html" aria-label="L'Enchanteresse, back to home">L'Enchanteresse</a>
 
       <div class="entete__outils">
         <!-- Bouton clair/sombre : son libellé est mis à jour par le JavaScript -->
-        <button type="button" class="btn-rond" id="btn-theme" aria-label="Pređi na tamni režim">
+        <button type="button" class="btn-rond" id="btn-theme" aria-label="Switch to dark mode">
           <svg class="icone icone-lune" aria-hidden="true"><use href="#i-lune"/></svg>
           <svg class="icone icone-soleil" aria-hidden="true"><use href="#i-soleil"/></svg>
         </button>
 
         <!-- Bouton burger : aria-expanded indique l'état ouvert/fermé aux lecteurs d'écran -->
-        <button type="button" class="btn-rond burger" id="btn-burger" aria-expanded="false" aria-controls="menu" aria-label="Otvori meni">
+        <button type="button" class="btn-rond burger" id="btn-burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
           <span></span><span></span><span></span>
         </button>
 
-        <nav class="nav" id="menu" aria-label="Glavna navigacija">
+        <nav class="nav" id="menu" aria-label="Main navigation">
           <ul>
-            <li style="--i:0"><a href="sr.html#accueil">Početna</a></li>
-            <li style="--i:1"><a href="sr.html#apropos">O meni</a></li>
-            <li style="--i:2"><a href="sr.html#services">Čitanja</a></li>
-            <li style="--i:3"><a href="sr.html#questions">Vaša pitanja</a></li>
-            <li style="--i:4"><a href="sr.html#deroulement">Tok čitanja</a></li>
-            <li style="--i:5"><a href="sr.html#faq">FAQ</a></li>
-            <li style="--i:6"><a href="sr.html#contact">Kontakt</a></li>
+            <li style="--i:0"><a href="en.html#accueil">Home</a></li>
+            <li style="--i:1"><a href="en.html#apropos">About</a></li>
+            <li style="--i:2"><a href="en.html#services">Readings</a></li>
+            <li style="--i:3"><a href="en.html#questions">Your questions</a></li>
+            <li style="--i:4"><a href="en.html#deroulement">How it works</a></li>
+            <li style="--i:5"><a href="en.html#faq">FAQ</a></li>
+            <li style="--i:6"><a href="en.html#contact">Contact</a></li>
             <!-- CHOIX DE LANGUE. TODO : crée les dossiers /en/ et /sr/ plus tard.
                  "lang" indique la langue du lien aux lecteurs d'écran. -->
             <li class="langues" style="--i:7">
               <a href="mentions-legales.html" lang="fr" hreflang="fr" aria-label="Version française">FR</a>
-              <a href="mentions-legales-en.html" lang="en" hreflang="en" aria-label="English version">EN</a>
-              <a href="#haut" lang="sr" hreflang="sr" aria-current="true" aria-label="Srpski (trenutni jezik)">SR</a>
+              <a href="#haut" lang="en" hreflang="en" aria-current="true" aria-label="English (current language)">EN</a>
+              <a href="mentions-legales-sr.html" lang="sr" hreflang="sr" aria-label="Srpska verzija">SR</a>
             </li>
           </ul>
         </nav>
@@ -631,16 +631,16 @@
 
       <div class="conteneur">
         <!-- FIL D'ARIANE : où je suis dans le site (liste ordonnée <ol>) -->
-        <nav class="fil-ariane" aria-label="Putanja stranice">
+        <nav class="fil-ariane" aria-label="Breadcrumb">
           <ol>
-            <li><a href="sr.html">Početna</a></li>
-            <li aria-current="page">Pravne napomene</li>
+            <li><a href="en.html">Home</a></li>
+            <li aria-current="page">Legal notice</li>
           </ol>
         </nav>
-        <p class="hero__sur-titre">Pravne informacije</p>
-        <h1 id="titre-principal">Pravne napomene</h1>
-        <p class="hero__texte">Pravne informacije o sajtu L'Enchanteresse: ko ga izdaje, ko ga hostuje, kako stupiti u kontakt i šta se dešava sa vašim podacima.</p>
-        <p class="mise-a-jour">Poslednje ažuriranje: <time datetime="2026-12-19">19. decembar 2026.</time></p>
+        <p class="hero__sur-titre">Legal information</p>
+        <h1 id="titre-principal">Legal notice</h1>
+        <p class="hero__texte">Legal information for the L'Enchanteresse website: who publishes it, who hosts it, how to contact her and what happens to your data.</p>
+        <p class="mise-a-jour">Last updated: <time datetime="2026-12-19">19 December 2026</time></p>
       </div>
     </section>
 
@@ -651,17 +651,17 @@
     <section class="section" aria-labelledby="titre-sommaire">
       <div class="conteneur reveal">
         <nav class="sommaire" aria-labelledby="titre-sommaire">
-          <h2 id="titre-sommaire">Sadržaj</h2>
+          <h2 id="titre-sommaire">Contents</h2>
           <ol>
-            <li><a href="#editeur">Izdavač sajta</a></li>
-            <li><a href="#hebergeur">Hosting provajder</a></li>
-            <li><a href="#contact">Kontakt</a></li>
-            <li><a href="#donnees">Lični podaci</a></li>
-            <li><a href="#cookies-stockage">Kolačići i lokalno skladište</a></li>
-            <li><a href="#propriete">Intelektualna svojina</a></li>
-            <li><a href="#responsabilite">Odgovornost i spoljni linkovi</a></li>
-            <li><a href="#accessibilite">Pristupačnost</a></li>
-            <li><a href="#droit">Merodavno pravo</a></li>
+            <li><a href="#editeur">Website publisher</a></li>
+            <li><a href="#hebergeur">Hosting provider</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#donnees">Personal data</a></li>
+            <li><a href="#cookies-stockage">Cookies and local storage</a></li>
+            <li><a href="#propriete">Intellectual property</a></li>
+            <li><a href="#responsabilite">Liability and external links</a></li>
+            <li><a href="#accessibilite">Accessibility</a></li>
+            <li><a href="#droit">Applicable law</a></li>
           </ol>
         </nav>
       </div>
@@ -688,24 +688,24 @@
       </div>
       <div class="conteneur juridique reveal">
         <svg class="ornement" aria-hidden="true"><use href="#s-ornement"/></svg>
-        <h2 id="titre-editeur">Izdavač sajta</h2>
+        <h2 id="titre-editeur">Website publisher</h2>
         <dl class="fiche">
-          <dt>Ime pod kojim radi</dt>
+          <dt>Working name</dt>
           <dd>L'Enchanteresse</dd>
           <dt>Status</dt>
-          <dd>Fizičko lice. Sajt se izdaje u lično ime: <!-- : aucune société n'est immatriculée à ce jour, il n'y a donc ni numéro SIRET, ni numéro RCS, ni numéro de TVA intracommunautaire. --> </dd>
-          <dt>Predstavljena delatnost</dt>
-          <dd>Vidovnjaštvo, vidovitost i tarot, onlajn i na daljinu</dd>
-          <dt>Odgovorna urednica</dt>
+          <dd>Natural person. The site is published in a personal capacity: <!-- : aucune société n'est immatriculée à ce jour, il n'y a donc ni numéro SIRET, ni numéro RCS, ni numéro de TVA intracommunautaire. --> </dd>
+          <dt>Activity presented</dt>
+          <dd>Psychic reading, clairvoyance and tarot, online and remotely</dd>
+          <dt>Publication director</dt>
           <dd>L'Enchanteresse</dd>
-          <dt>E-pošta</dt>
+          <dt>Email</dt>
           <dd><a href="mailto:enchanteresse-contact@proton.me">enchanteresse-contact@proton.me</a></dd>
           <dt>WhatsApp</dt>
-          <dd><a href="https://wa.me/33633551081" target="_blank" rel="noopener noreferrer">Pišite ili pozovite na WhatsApp-u <span class="sr-only">(otvara se u novoj kartici)</span></a></dd>
-          <dt>Zemlja</dt>
-          <dd>Francuska</dd>
+          <dd><a href="https://wa.me/33633551081" target="_blank" rel="noopener noreferrer">Write or call on WhatsApp <span class="sr-only">(opens in a new tab)</span></a></dd>
+          <dt>Country</dt>
+          <dd>France</dd>
         </dl>
-        <p>U skladu sa članom 6, III-2 francuskog zakona br. 2004-575 od 21. juna 2004. o poverenju u digitalnu ekonomiju (LCEN), izdavač, kao fizičko lice, ne objavljuje na sajtu svoje puno lično ime i adresu. Podaci za identifikaciju stoje na raspolaganju hosting provajderu i, na zakonit zahtev, nadležnim organima.</p>
+        <p>In accordance with Article 6, III-2 of French Law No. 2004-575 of 21 June 2004 on confidence in the digital economy (LCEN), the publisher, a natural person, does not publish her full civil identity on the site. Her identification details are held available to the host and, upon lawful request, to the competent authorities.</p>
       </div>
     </section>
 
@@ -722,20 +722,20 @@
       </div>
       <div class="conteneur juridique reveal">
         <svg class="ornement" aria-hidden="true"><use href="#s-ornement"/></svg>
-        <h2 id="titre-hebergeur">Hosting provajder</h2>
+        <h2 id="titre-hebergeur">Hosting provider</h2>
         <dl class="fiche">
-          <dt>Kompanija</dt>
+          <dt>Company</dt>
           <dd>GitHub, Inc.</dd>
-          <dt>Usluga</dt>
+          <dt>Service</dt>
           <dd>GitHub Pages</dd>
-          <dt>Adresa</dt>
-          <dd>88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, Sjedinjene Američke Države</dd>
-          <dt>Veb-sajt</dt>
-          <dd><a href="https://github.com" target="_blank" rel="noopener noreferrer">github.com <span class="sr-only">(otvara se u novoj kartici)</span></a></dd>
-          <dt>Adresa sajta</dt>
+          <dt>Address</dt>
+          <dd>88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States</dd>
+          <dt>Website</dt>
+          <dd><a href="https://github.com" target="_blank" rel="noopener noreferrer">github.com <span class="sr-only">(opens in a new tab)</span></a></dd>
+          <dt>Site address</dt>
           <dd>https://enchanteresse-siteweb.github.io/home/</dd>
         </dl>
-        <p>Sajt je statički: njegove stranice su obične datoteke objavljene na GitHub Pages, bez aplikativnog servera i baze podataka kojima upravlja izdavač.</p>
+        <p>The site is a static site: its pages are simple files published on GitHub Pages, with no application server or database managed by the publisher.</p>
       </div>
     </section>
 
@@ -746,11 +746,11 @@
       </div>
       <div class="conteneur juridique reveal">
         <svg class="ornement" aria-hidden="true"><use href="#s-ornement"/></svg>
-        <h2 id="titre-contact">Kontakt</h2>
-        <p>Za sva pitanja, zahteve za ostvarivanje vaših prava ili prijavu sadržaja, pišite L'Enchanteresse:</p>
+        <h2 id="titre-contact">Contact</h2>
+        <p>For any question, request to exercise your rights or report of content, write to L'Enchanteresse:</p>
         <div class="hero__actions">
           <a class="bouton" href="mailto:enchanteresse-contact@proton.me"><svg class="icone" aria-hidden="true"><use href="#i-courrier"/></svg>enchanteresse-contact@proton.me</a>
-          <a class="bouton bouton--contour" href="https://wa.me/33633551081" target="_blank" rel="noopener noreferrer"><svg class="icone" aria-hidden="true"><use href="#r-whatsapp"/></svg>WhatsApp <span class="sr-only">(otvara se u novoj kartici)</span></a>
+          <a class="bouton bouton--contour" href="https://wa.me/33633551081" target="_blank" rel="noopener noreferrer"><svg class="icone" aria-hidden="true"><use href="#r-whatsapp"/></svg>WhatsApp <span class="sr-only">(opens in a new tab)</span></a>
         </div>
       </div>
     </section>
@@ -770,18 +770,18 @@
       </div>
       <div class="conteneur juridique reveal">
         <svg class="ornement" aria-hidden="true"><use href="#s-ornement"/></svg>
-        <h2 id="titre-donnees">Lični podaci</h2>
-        <h3>Sajt ne prikuplja nikakve podatke</h3>
-        <p>Ovaj sajt je prezentacioni. Nema bazu podataka, članski prostor, registraciju, formular, komentare ni prodavnicu. Izdavač ne prikuplja, ne čuva i ne preprodaje nikakve podatke o posetiocima sajta.</p>
-        <h3>Rukovalac podacima</h3>
-        <p>Pošto se ništa ne prikuplja, ne postoji nikakva evidencija posetilaca. Za razmenu koju sami pokrenete putem e-pošte ili WhatsApp-a, rukovalac je L'Enchanteresse, dostupna na gore navedenim kontaktima.</p>
-        <h3>Vaše poruke putem e-pošte ili WhatsApp-a</h3>
-        <p>Ako pišete, informacije koje odlučite da pošaljete (pitanje, ime, datum rođenja, broj telefona) koriste se isključivo da bi se odgovorilo na vaš zahtev i obavilo vaše čitanje. Ne preprodaju se, ne ustupaju i ne koriste u druge svrhe. Čuvaju se onoliko koliko je potrebno za odgovor, a zatim se brišu na vaš jednostavan zahtev. Ove poruke prolaze kroz usluge koje sami birate (Proton za e-poštu, WhatsApp za razmenu poruka), koje primenjuju sopstvene politike privatnosti.</p>
-        <h3>Tehnički podaci i usluge trećih strana</h3>
-        <p>Kao i svaki hosting provajder, GitHub može beležiti tehničke podatke o povezivanju (IP adresa, datum i vreme, pregledač) radi bezbednosti i funkcionisanja usluge, prema sopstvenoj politici privatnosti. Izdavač ne koristi ove evidencije.</p>
-        <p>Fontovi sajta učitavaju se sa servera Google Fonts: prilikom prikaza stranice vaša IP adresa se zato šalje kompaniji Google. Linkovi ka TikToku, WhatsApp-u ili drugim društvenim mrežama izvode vas sa sajta: tada važe njihovi sopstveni uslovi i politike.</p>
-        <h3>Vaša prava</h3>
-        <p>U skladu sa Opštom uredbom o zaštiti podataka (GDPR) i francuskim Zakonom o informatici i slobodama, imate pravo na pristup, ispravku, brisanje, prigovor, ograničenje obrade i prenosivost podataka koje ste dostavili. Da biste ih ostvarili, pišite L'Enchanteresse (pogledajte odeljak Kontakt). Ako se ne slažete, možete podneti žalbu organu CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">cnil.fr <span class="sr-only">(otvara se u novoj kartici)</span></a>), francuskom organu za zaštitu podataka.</p>
+        <h2 id="titre-donnees">Personal data</h2>
+        <h3>No data collected by the site</h3>
+        <p>This site is a showcase site. It has no database, no member area, no sign-up, no form, no comments and no shop. The publisher does not collect, store or resell any data about visitors to the site.</p>
+        <h3>Data controller</h3>
+        <p>As nothing is collected, there is no visitor file. For exchanges that you start yourself by email or WhatsApp, the controller is L'Enchanteresse, who can be reached at the contact details above.</p>
+        <h3>Your messages by email or WhatsApp</h3>
+        <p>If you write, the information you choose to send (your question, first name, date of birth, phone number) is used only to answer your request and to carry out your reading. It is neither resold, nor transferred, nor used for any other purpose. It is kept for as long as needed to reply, then deleted on simple request. These messages go through the services you choose (Proton for email, WhatsApp for messaging), which apply their own privacy policies.</p>
+        <h3>Technical data and third-party services</h3>
+        <p>Like any host, GitHub may record technical connection data (IP address, date and time, browser) to keep the service secure and running, under its own privacy policy. The publisher does not use these logs.</p>
+        <p>The site's fonts are loaded from Google Fonts servers: when a page is displayed, your IP address is therefore sent to Google. Links to TikTok, WhatsApp or other social networks take you away from the site: their own terms and policies then apply.</p>
+        <h3>Your rights</h3>
+        <p>In accordance with the General Data Protection Regulation (GDPR) and the French Data Protection Act, you have the right to access, rectify, erase, object to, restrict and port the data you have provided. To exercise them, write to L'Enchanteresse (see the Contact section). If you disagree, you may lodge a complaint with the CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">cnil.fr <span class="sr-only">(opens in a new tab)</span></a>), the French data protection authority.</p>
       </div>
     </section>
 
@@ -792,10 +792,10 @@
       </div>
       <div class="conteneur juridique reveal">
         <svg class="ornement" aria-hidden="true"><use href="#s-ornement"/></svg>
-        <h2 id="titre-cookies-stockage">Kolačići i lokalno skladište</h2>
-        <p>Trenutno sajt ne koristi reklamne kolačiće, alate za merenje posećenosti ni tragače društvenih mreža.</p>
-        <p>Sajt samo čuva, u memoriji vašeg pregledača (lokalno skladište), vaša podešavanja prikaza: svetlu ili tamnu temu, podešavanja pristupačnosti i izbor o kolačićima. Ove informacije ostaju na vašem uređaju, nikada se ne šalju serveru i ne služe za vašu identifikaciju.</p>
-        <p>Ako bi se jednog dana dodali alati za merenje posećenosti ili sadržaj društvenih mreža, oni bi se aktivirali tek uz vašu prethodnu saglasnost. Svoj izbor možete promeniti u svakom trenutku putem linka „Upravljaj kolačićima“ u dnu svake stranice. Vaš izbor se čuva šest meseci.</p>
+        <h2 id="titre-cookies-stockage">Cookies and local storage</h2>
+        <p>At this time, the site uses no advertising cookies, no audience measurement tools and no social network trackers.</p>
+        <p>It only saves, in your browser's memory (local storage), your display preferences: light or dark theme, accessibility settings and your cookie choices. This information stays on your device, is never sent to a server and is not used to identify you.</p>
+        <p>If audience measurement tools or social network content were ever added, they would only be activated with your prior consent. You can change your choice at any time with the “Manage my cookies” link at the bottom of every page. Your choice is kept for six months.</p>
       </div>
     </section>
 
@@ -806,9 +806,9 @@
       </div>
       <div class="conteneur juridique reveal">
         <svg class="ornement" aria-hidden="true"><use href="#s-ornement"/></svg>
-        <h2 id="titre-propriete">Intelektualna svojina</h2>
-        <p>Sav sadržaj ovog sajta (tekstovi, slike, ilustracije, logo, naziv „L'Enchanteresse“ i raspored) zaštićen je pravom intelektualne svojine. Svako umnožavanje, javno prikazivanje, izmena ili distribucija, u celini ili delimično, bez prethodne pisane saglasnosti izdavača zabranjeni su.</p>
-        <p>Aplikacije otvorenog koda objavljene na GitHub profilu L'Enchanteresse distribuiraju se pod licencom navedenom u svakom repozitorijumu (MIT). Osim ako je drugačije navedeno, ta licenca se ne odnosi na tekstove, slike ni naziv ovog sajta.</p>
+        <h2 id="titre-propriete">Intellectual property</h2>
+        <p>All content on this site (texts, images, illustrations, logo, the name “L'Enchanteresse” and layout) is protected by intellectual property law. Any reproduction, performance, modification or distribution, in whole or in part, without the publisher's prior written permission is prohibited.</p>
+        <p>The open-source applications published on the L'Enchanteresse GitHub profile are distributed under the licence stated in each repository (MIT). Unless stated otherwise, that licence does not extend to the texts, images or name of this site.</p>
       </div>
     </section>
 
@@ -819,9 +819,9 @@
       </div>
       <div class="conteneur juridique reveal">
         <svg class="ornement" aria-hidden="true"><use href="#s-ornement"/></svg>
-        <h2 id="titre-responsabilite">Odgovornost i spoljni linkovi</h2>
-        <p>Čitanja se nude kao orijentacija. Ne zamenjuju medicinski, pravni ili finansijski savet. Odluke koje donosite ostaju isključivo vaša odgovornost.</p>
-        <p>Izdavač nastoji da objavljuje tačne i ažurne informacije, ali ne može garantovati da su bez grešaka niti da je sajt stalno dostupan. Sajt sadrži linkove ka sajtovima trećih strana (TikTok, WhatsApp, društvene mreže itd.) čiji sadržaj izdavač ne kontroliše i za koje ne odgovara.</p>
+        <h2 id="titre-responsabilite">Liability and external links</h2>
+        <p>Readings are provided for guidance. They do not replace medical, legal or financial advice. The decisions you make remain your sole responsibility.</p>
+        <p>The publisher strives to publish accurate and up-to-date information, but cannot guarantee that it is error-free or that the site is always available. The site contains links to third-party sites (TikTok, WhatsApp, social networks, etc.) whose content the publisher does not control and for which she is not responsible.</p>
       </div>
     </section>
 
@@ -832,9 +832,9 @@
       </div>
       <div class="conteneur juridique reveal">
         <svg class="ornement" aria-hidden="true"><use href="#s-ornement"/></svg>
-        <h2 id="titre-accessibilite">Pristupačnost</h2>
-        <p>Sajt je osmišljen tako da se može koristiti tastaturom i čitačem ekrana. Panel za pristupačnost (dugme dole levo na ekranu) omogućava povećanje teksta, veći kontrast, čitljiviji font, razmaknutiji tekst i zaustavljanje animacija.</p>
-        <p>Ako imate poteškoća da pristupite nekom sadržaju, pišite L'Enchanteresse: potrudiće se da vam ga pruži u drugom obliku.</p>
+        <h2 id="titre-accessibilite">Accessibility</h2>
+        <p>The site is designed to be usable with a keyboard and a screen reader. An accessibility panel (button at the bottom left of the screen) lets you enlarge the text, increase contrast, switch to a more readable font, loosen the text spacing and stop animations.</p>
+        <p>If you have any difficulty accessing content, write to L'Enchanteresse: she will do her best to provide it in another form.</p>
       </div>
     </section>
 
@@ -845,8 +845,8 @@
       </div>
       <div class="conteneur juridique reveal">
         <svg class="ornement" aria-hidden="true"><use href="#s-ornement"/></svg>
-        <h2 id="titre-droit">Merodavno pravo</h2>
-        <p>Sajt i ove pravne napomene podležu francuskom pravu. U slučaju spora, a ako se ne postigne sporazumno rešenje, nadležni su francuski sudovi, uz poštovanje obaveznih propisa o zaštiti potrošača.</p>
+        <h2 id="titre-droit">Applicable law</h2>
+        <p>The site and this legal notice are governed by French law. In the event of a dispute, and failing an amicable solution, the French courts have jurisdiction, subject to mandatory consumer protection rules.</p>
       </div>
     </section>
 
@@ -857,27 +857,27 @@
        ====================================================================== -->
   <footer class="pied">
     <div class="conteneur">
-      <h2>Pratite L'Enchanteresse</h2>
+      <h2>Follow L'Enchanteresse</h2>
       <!-- TODO : remplace chaque "#" ou lien d'exemple par ton vrai profil -->
       <ul class="reseaux">
-        <li><a href="https://www.tiktok.com/@enchanteresse" target="_blank" rel="noopener noreferrer" aria-label="TikTok (nova kartica)"><svg class="icone" aria-hidden="true"><use href="#r-tiktok"/></svg></a></li>
-        <li><a href="https://www.instagram.com/enchanteresse" target="_blank" rel="noopener noreferrer" aria-label="Instagram (nova kartica)"><svg class="icone" aria-hidden="true"><use href="#r-instagram"/></svg></a></li>
-        <li><a href="https://www.facebook.com/enchanteresse" target="_blank" rel="noopener noreferrer" aria-label="Facebook (nova kartica)"><svg class="icone" aria-hidden="true"><use href="#r-facebook"/></svg></a></li>
-        <li><a href="https://www.youtube.com/@enchanteresse" target="_blank" rel="noopener noreferrer" aria-label="YouTube (nova kartica)"><svg class="icone" aria-hidden="true"><use href="#r-youtube"/></svg></a></li>
-        <li><a href="https://wa.me/33633551081" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (nova kartica)"><svg class="icone" aria-hidden="true"><use href="#r-whatsapp"/></svg></a></li>
-        <li><a href="https://github.com/enchanteresse-siteweb" target="_blank" rel="noopener noreferrer" aria-label="GitHub (nova kartica)"><svg class="icone" aria-hidden="true"><use href="#r-github"/></svg></a></li>
-        <li><a href="mailto:enchanteresse-contact@proton.me" aria-label="Pošaljite e-poruku"><svg class="icone" aria-hidden="true"><use href="#i-courrier"/></svg></a></li>
+        <li><a href="https://www.tiktok.com/@enchanteresse" target="_blank" rel="noopener noreferrer" aria-label="TikTok (new tab)"><svg class="icone" aria-hidden="true"><use href="#r-tiktok"/></svg></a></li>
+        <li><a href="https://www.instagram.com/enchanteresse" target="_blank" rel="noopener noreferrer" aria-label="Instagram (new tab)"><svg class="icone" aria-hidden="true"><use href="#r-instagram"/></svg></a></li>
+        <li><a href="https://www.facebook.com/enchanteresse" target="_blank" rel="noopener noreferrer" aria-label="Facebook (new tab)"><svg class="icone" aria-hidden="true"><use href="#r-facebook"/></svg></a></li>
+        <li><a href="https://www.youtube.com/@enchanteresse" target="_blank" rel="noopener noreferrer" aria-label="YouTube (new tab)"><svg class="icone" aria-hidden="true"><use href="#r-youtube"/></svg></a></li>
+        <li><a href="https://wa.me/33633551081" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (new tab)"><svg class="icone" aria-hidden="true"><use href="#r-whatsapp"/></svg></a></li>
+        <li><a href="https://github.com/enchanteresse-siteweb" target="_blank" rel="noopener noreferrer" aria-label="GitHub (new tab)"><svg class="icone" aria-hidden="true"><use href="#r-github"/></svg></a></li>
+        <li><a href="mailto:enchanteresse-contact@proton.me" aria-label="Send an email"><svg class="icone" aria-hidden="true"><use href="#i-courrier"/></svg></a></li>
       </ul>
 
       <ul class="liens-legaux">
         <!-- TODO : crée ces pages (obligatoires en France) -->
-        <li><a href="mentions-legales-sr.html" aria-current="page">Pravne napomene</a></li>
-        <li><a href="confidentialite-sr.html">Politika privatnosti</a></li>
-        <li><button type="button" class="lien-bouton" id="btn-cookies-ouvrir">Upravljaj kolačićima</button></li>
+        <li><a href="mentions-legales-en.html" aria-current="page">Legal notice</a></li>
+        <li><a href="confidentialite-en.html">Privacy policy</a></li>
+        <li><button type="button" class="lien-bouton" id="btn-cookies-ouvrir">Manage my cookies</button></li>
         <li><a href="mentions-legales.html" lang="fr" hreflang="fr">Français</a></li>
-        <li><a href="mentions-legales-en.html" lang="en" hreflang="en">English</a></li>
+        <li><a href="mentions-legales-sr.html" lang="sr" hreflang="sr">Srpski</a></li>
       </ul>
-      <small>© <span id="annee">2026</span> L'Enchanteresse. Sva prava zadržana.</small>
+      <small>© <span id="annee">2026</span> L'Enchanteresse. All rights reserved.</small>
     </div>
   </footer>
 
@@ -885,34 +885,34 @@
        WIDGETS FLOTTANTS
        ====================================================================== -->
   <!-- Bouton WhatsApp fixe (TODO : mets ton numéro comme plus haut) -->
-  <a class="flottant flottant--wa" href="https://wa.me/33633551081?text=Dobar%20dan%20L%27Enchanteresse" target="_blank" rel="noopener noreferrer">
+  <a class="flottant flottant--wa" href="https://wa.me/33633551081?text=Hello%20L%27Enchanteresse" target="_blank" rel="noopener noreferrer">
     <svg class="icone" aria-hidden="true"><use href="#r-whatsapp"/></svg>
-    <span class="libelle">Pozovite / pišite na WhatsApp-u</span><span class="sr-only">(otvara se u novoj kartici)</span>
+    <span class="libelle">Call / write on WhatsApp</span><span class="sr-only">(opens in a new tab)</span>
   </a>
 
   <!-- Bouton + panneau d'accessibilité -->
   <button type="button" class="flottant flottant--a11y" id="btn-a11y" aria-expanded="false" aria-controls="panneau-a11y">
     <svg class="icone" aria-hidden="true"><use href="#i-acces"/></svg>
-    <span class="libelle">Pristupačnost</span>
+    <span class="libelle">Accessibility</span>
   </button>
 
   <div class="panneau" id="panneau-a11y" role="dialog" aria-labelledby="titre-a11y" hidden>
-    <h2 id="titre-a11y">Pristupačnost</h2>
-    <p style="font-size:1rem">Prilagodite sajt svojim potrebama. Vaši izbori se pamte na ovom uređaju.</p>
+    <h2 id="titre-a11y">Accessibility</h2>
+    <p style="font-size:1rem">Adapt the site to your needs. Your choices are saved on this device.</p>
     <p class="sr-only" id="a11y-statut" role="status" aria-live="polite"></p>
-    <div class="rangee" role="group" aria-label="Veličina teksta">
-      <button type="button" class="bouton bouton--contour" data-a11y="plus" aria-label="Povećaj tekst">A+</button>
-      <button type="button" class="bouton bouton--contour" data-a11y="moins" aria-label="Smanji tekst">A−</button>
+    <div class="rangee" role="group" aria-label="Text size">
+      <button type="button" class="bouton bouton--contour" data-a11y="plus" aria-label="Increase text size">A+</button>
+      <button type="button" class="bouton bouton--contour" data-a11y="moins" aria-label="Decrease text size">A−</button>
     </div>
     <div class="rangee">
-      <button type="button" class="bouton bouton--contour" data-a11y="contrast" aria-pressed="false">Visok kontrast</button>
-      <button type="button" class="bouton bouton--contour" data-a11y="font" aria-pressed="false">Čitljiv font</button>
-      <button type="button" class="bouton bouton--contour" data-a11y="spacing" aria-pressed="false">Razmaknut tekst</button>
-      <button type="button" class="bouton bouton--contour" data-a11y="motion" aria-pressed="false">Zaustavi animacije</button>
+      <button type="button" class="bouton bouton--contour" data-a11y="contrast" aria-pressed="false">High contrast</button>
+      <button type="button" class="bouton bouton--contour" data-a11y="font" aria-pressed="false">Readable font</button>
+      <button type="button" class="bouton bouton--contour" data-a11y="spacing" aria-pressed="false">Airy text</button>
+      <button type="button" class="bouton bouton--contour" data-a11y="motion" aria-pressed="false">Stop animations</button>
     </div>
     <div class="rangee">
-      <button type="button" class="bouton" data-a11y="reset">Poništi</button>
-      <button type="button" class="bouton bouton--contour" id="btn-a11y-fermer">Zatvori</button>
+      <button type="button" class="bouton" data-a11y="reset">Reset</button>
+      <button type="button" class="bouton bouton--contour" id="btn-a11y-fermer">Close</button>
     </div>
   </div>
 
@@ -920,27 +920,27 @@
        choix par catégorie, consentement valable 6 mois, modifiable à tout moment) -->
   <section class="cookies" id="cookies" role="dialog" aria-labelledby="titre-cookies" aria-describedby="texte-cookies" hidden>
     <div class="cookies__interieur">
-      <h2 id="titre-cookies">Vaši izbori o kolačićima</h2>
-      <p id="texte-cookies">Ovaj sajt koristi kolačiće neophodne za rad. Uz vašu saglasnost, drugi kolačići mogu meriti posećenost ili prikazivati sadržaj društvenih mreža. Možete se predomisliti u bilo kom trenutku iz podnožja stranice.</p>
+      <h2 id="titre-cookies">Your cookie choices</h2>
+      <p id="texte-cookies">This site uses cookies that are essential to its operation. With your consent, other cookies may measure audience or display social media content. You can change your mind at any time from the bottom of the page.</p>
 
       <div id="cookies-choix" hidden>
         <form id="form-cookies">
           <fieldset>
-            <legend>Kategorije kolačića</legend>
-            <label class="choix"><input type="checkbox" checked disabled><span><strong>Neophodni</strong><p>Neophodni za rad sajta (npr. pamćenje vašeg izbora o kolačićima). Uvek aktivni.</p></span></label>
-            <label class="choix"><input type="checkbox" name="confort"><span><strong>Udobnost prikaza</strong><p>Pamti vaš izbor svetle/tamne teme i podešavanja pristupačnosti.</p></span></label>
-            <label class="choix"><input type="checkbox" name="mesure"><span><strong>Merenje posećenosti</strong><p>Anonimizovana statistika posećenosti radi poboljšanja sajta.</p></span></label>
-            <label class="choix"><input type="checkbox" name="medias"><span><strong>Društvene mreže i video</strong><p>Ugrađeni sadržaj sa TikToka, YouTubea itd.</p></span></label>
-            <label class="choix"><input type="checkbox" name="marketing"><span><strong>Reklame i marketing</strong><p>Personalizacija sadržaja i oglasa.</p></span></label>
+            <legend>Cookie categories</legend>
+            <label class="choix"><input type="checkbox" checked disabled><span><strong>Essential</strong><p>Necessary for the site to work (e.g. remembering your cookie choice). Always active.</p></span></label>
+            <label class="choix"><input type="checkbox" name="confort"><span><strong>Display comfort</strong><p>Remembers your light/dark theme and accessibility settings.</p></span></label>
+            <label class="choix"><input type="checkbox" name="mesure"><span><strong>Audience measurement</strong><p>Anonymised traffic statistics to improve the site.</p></span></label>
+            <label class="choix"><input type="checkbox" name="medias"><span><strong>Social networks and videos</strong><p>Embedded content from TikTok, YouTube, etc.</p></span></label>
+            <label class="choix"><input type="checkbox" name="marketing"><span><strong>Advertising and marketing</strong><p>Personalisation of content and ads.</p></span></label>
           </fieldset>
-          <div class="rangee"><button type="submit" class="bouton">Sačuvaj moje izbore</button></div>
+          <div class="rangee"><button type="submit" class="bouton">Save my choices</button></div>
         </form>
       </div>
 
       <div class="rangee" id="cookies-boutons">
-        <button type="button" class="bouton" id="cookies-accepter">Prihvati sve</button>
-        <button type="button" class="bouton" id="cookies-refuser">Odbij sve</button>
-        <button type="button" class="bouton bouton--contour" id="cookies-perso" aria-expanded="false" aria-controls="cookies-choix">Prilagodi</button>
+        <button type="button" class="bouton" id="cookies-accepter">Accept all</button>
+        <button type="button" class="bouton" id="cookies-refuser">Reject all</button>
+        <button type="button" class="bouton bouton--contour" id="cookies-perso" aria-expanded="false" aria-controls="cookies-choix">Customise</button>
       </div>
     </div>
   </section>
@@ -964,7 +964,7 @@
     const btnTheme = document.getElementById('btn-theme');
     function majBoutonTheme() {
       const sombre = racine.dataset.theme === 'dark';
-      btnTheme.setAttribute('aria-label', sombre ? 'Pređi na svetli režim' : 'Pređi na tamni režim');
+      btnTheme.setAttribute('aria-label', sombre ? 'Switch to light mode' : 'Switch to dark mode');
     }
     btnTheme.addEventListener('click', () => {
       racine.dataset.theme = racine.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -982,7 +982,7 @@
     function basculerMenu(ouvrir) {
       menu.classList.toggle('ouvert', ouvrir);
       burger.setAttribute('aria-expanded', String(ouvrir));
-      burger.setAttribute('aria-label', ouvrir ? 'Zatvori meni' : 'Otvori meni');
+      burger.setAttribute('aria-label', ouvrir ? 'Close menu' : 'Open menu');
       document.body.style.overflow = ouvrir ? 'hidden' : '';   // on fige la page derrière
       if (ouvrir) menu.querySelector('a').focus();
     }
@@ -1038,7 +1038,7 @@
       if (a === 'reset') Object.assign(prefs, { scale: 1, contrast: false, font: false, spacing: false, motion: false });
       if (['contrast', 'font', 'spacing', 'motion'].includes(a)) prefs[a] = !prefs[a];
       appliquerPrefs();
-      statut.textContent = 'Podešavanje primenjeno.';   // annoncé par les lecteurs d'écran
+      statut.textContent = 'Setting applied.';   // annoncé par les lecteurs d'écran
     });
 
     /* ---------- 4. COOKIES ---------- */
